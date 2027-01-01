@@ -34,7 +34,7 @@ input,textarea,select{width:100%;min-height:48px;border:2px solid #9DB6EA;backgr
 main .go{background:var(--pink);font:400 23px/1.25 Anton,Impact,sans-serif;padding:13px 46px 13px 20px;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%)}main button:disabled{opacity:.55;cursor:default}
 main .ghost{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
 main.wrap{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}main h2,main h3,main p{margin:0}main p{max-width:66ch}.an{font-family:Anton,Impact,sans-serif;line-height:1.2}
-.stack{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.box{background:var(--pale);padding:22px;display:grid;gap:16px}.form{max-width:520px}.yt{position:relative;aspect-ratio:16/9;background:#0B1060}.yt>*{position:absolute;inset:0;width:100%;height:100%;border:0}.yt div{display:grid;place-content:center;justify-items:center;gap:12px;padding:16px;color:#fff;text-align:center;font-size:14px}.pick.sechs{grid-template-columns:repeat(3,76px)}main .pick button:disabled{opacity:.6}.line.vid{grid-template-columns:minmax(0,1fr) auto auto}@media(max-width:520px){.line.vid{grid-template-columns:1fr 1fr}.line.vid span{grid-column:1/-1}}.fb{background:#FFE9F2;padding:16px 20px}.zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}.mx{display:grid;gap:4px}.mr{display:grid;grid-template-columns:minmax(84px,1.5fr) repeat(6,minmax(0,1fr));gap:4px;text-align:center}.mr>*{background:var(--pale);padding:10px 2px;min-height:46px;display:grid;place-items:center;font-size:14px}.mr .an{font-size:17px;background:var(--db);color:#fff}main .mr button{background:var(--blue);justify-items:start;padding:8px 10px;font-size:15px;overflow-wrap:anywhere}.mr .d{background:var(--tk);color:#0B1060;font-weight:700}
+.stack{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.box{background:var(--pale);padding:22px;display:grid;gap:16px}.form{max-width:520px}.ueb{background:var(--db);color:#fff}.ueb .score b{font-size:17px;text-align:center}.feld{position:relative;aspect-ratio:10/9;background:var(--blue);border:4px solid #fff;border-top-width:8px;margin:0 14px 18px;touch-action:manipulation}.feld i{position:absolute;left:0;right:0;top:40%;border-top:3px dashed #fff}.feld b,.feld em,main .feld button{position:absolute;transform:translate(-50%,-50%)}main .feld button{width:29%;height:36%;min-height:0;padding:0;background:none;display:grid;place-items:start;opacity:1}main .feld button small{font:400 20px/1 Anton,Impact,sans-serif;color:#CFE0FF;padding:5px 7px}main .feld button:enabled{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 3px #fff;z-index:2}.feld b{width:17%;aspect-ratio:1;border-radius:50%;background:#fff;color:var(--db);display:grid;place-items:center;font:400 clamp(24px,3.4vw,38px) Anton,Impact,sans-serif;transition:left .9s,top .9s}.feld .pa{background:var(--pink);color:#fff;box-shadow:0 0 0 4px #fff}.feld em{width:20px;height:20px;border-radius:50%;background:#FFE45C;border:2px solid #0B1060;transition:left .6s,top .6s;z-index:3}.yt{position:relative;aspect-ratio:16/9;background:#0B1060}.yt>*{position:absolute;inset:0;width:100%;height:100%;border:0}.yt div{display:grid;place-content:center;justify-items:center;gap:12px;padding:16px;color:#fff;text-align:center;font-size:14px}.pick.sechs{grid-template-columns:repeat(3,76px)}main .pick button:disabled{opacity:.6}.line.vid{grid-template-columns:minmax(0,1fr) auto auto}@media(max-width:520px){.line.vid{grid-template-columns:1fr 1fr}.line.vid span{grid-column:1/-1}}.fb{background:#FFE9F2;padding:16px 20px}.zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}.mx{display:grid;gap:4px}.mr{display:grid;grid-template-columns:minmax(84px,1.5fr) repeat(6,minmax(0,1fr));gap:4px;text-align:center}.mr>*{background:var(--pale);padding:10px 2px;min-height:46px;display:grid;place-items:center;font-size:14px}.mr .an{font-size:17px;background:var(--db);color:#fff}main .mr button{background:var(--blue);justify-items:start;padding:8px 10px;font-size:15px;overflow-wrap:anywhere}.mr .d{background:var(--tk);color:#0B1060;font-weight:700}
 .err{color:#B4004E;font-weight:700}[hidden]{display:none!important}
 .bar{height:16px;background:#DCE7FB}.bar i{display:block;height:100%;background:var(--pink)}
 .task{display:grid;grid-template-columns:150px minmax(0,1fr) auto;align-items:stretch;background:var(--pale);text-decoration:none;color:inherit}
@@ -133,7 +133,6 @@ async function rpc(f,a={},mitToken=true){
 async function ab(){try{await rpc('abmelden')}catch{}ICH=null;schreib(LK,null);geladen=false;TEAM=null;wahl=null;holeS();go('start')}
 // Schickt eine fertige Aufgabe an die Datenbank. Private Gedanken verlassen das Gerät nicht.
 const sync=(id,r)=>!ICH||ICH.rolle==='trainer'?Promise.resolve():rpc('speichern',{p_aufgabe:id,p_punkte:r.score||null,p_geteilt:!!r.share,p_gedanken:r.share?r.text||'':null,p_vorhaben:r.share?r.tryit||'':null,p_details:r.det||null});
-const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const sec=v=>{const m=/^\s*(\d+)[:.](\d{1,2})\s*$/.exec(v);return m&&+m[2]<60?+m[1]*60+ +m[2]:null};
 const ytId=u=>/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})(?![\w-])/.exec(u)?.[1];
 const parseSol=s=>s.split('\n').map(l=>l.trim().split(/\s+/)).map(([a,b])=>[sec(a||''),+b]).filter(([a,b])=>a!=null&&b>=1&&b<=6);
@@ -223,19 +222,7 @@ function topic(A,t){
  if(!t.priv){$('tx').oninput=e=>{r.text=e.target.value;save()};$('ty').oninput=e=>{r.tryit=e.target.value;save()}}
  $('fin').onclick=async()=>{if(!r.quiz)return $('fe').textContent='Beantworte zuerst die Frage oben.';if(!t.priv&&!r.text?.trim())return $('fe').textContent='Schreib noch kurz deine Gedanken auf.';const b=$('fin');b.disabled=true;$('fe').textContent='';try{await sync(t.id,r);r.done=1;save();go('start')}catch(e){$('fe').textContent=e.message;b.disabled=false}};
 }
-// Übungssatz: 1 = Punkt Smash, 0 = Punkt Gegner. Smash schlägt zuerst auf.
-const R=[0,1,1,0,1,0,0,1,1,0,1,0],L=6,END=R.length*L,NEXT={1:6,6:5,5:4,4:3,3:2,2:1};
-const SOL=[],STEP=[];{let sv=1,p=1,us=0,th=0,a=0,b=0;STEP.push({sv,us,th,a,b});R.forEach((w,i)=>{if(w){a++;if(!sv){us++;p=NEXT[p];SOL.push([(i+1)*L,p])}}else{b++;if(sv)th++}sv=w;STEP.push({sv,us,th,a,b})})}
-const PX={1:[70,240],6:[70,150],5:[70,60],4:[235,60],3:[235,150],2:[235,240]};
-const spot=(start,k)=>{let p=start;for(let i=0;i<k;i++)p=NEXT[p];return PX[p]};
-const NUM=[7,11,4,9,2,14],OPP=[3,8,12,5,10,1];
-function check(sol,got,lo,hi){const used=new Set;return sol.map(([t,p])=>{const i=got.findIndex((g,i)=>!used.has(i)&&g[0]>=t-lo&&g[0]<=t+hi);if(i<0)return{t,p};used.add(i);return{t,p,g:got[i]}})}
-function result(el,sol,got,lo,hi,r){
- const c=check(sol,got,lo,hi),ok=c.filter(x=>x.g&&x.g[1]===x.p).length,ex=got.length-c.filter(x=>x.g).length;
- const senden=punkte(r,'uebung',ok,sol.length,el);
- el.innerHTML=`<div class="res">${ok} von ${sol.length} Rotationen richtig</div>${c.map(x=>`<div class="line"><span class="an">${fmt(x.t)}</span><span>Passeuse auf Position ${x.p}</span><strong>${!x.g?'Verpasst':x.g[1]===x.p?'Richtig':'Du hattest '+x.g[1]}</strong></div>`).join('')}${ex?`<p>${ex===1?'Ein Eintrag passt':ex+' Einträge passen'} zu keiner Rotation von Smash. Achtung: Auch das andere Team rotiert.</p>`:''}<p>Merke: Wir rotieren nur, wenn wir den Punkt machen und vorher die anderen aufgeschlagen haben.</p>`;
- senden();el.scrollIntoView({block:'nearest'});
-}
+const NEXT={1:6,6:5,5:4,4:3,3:2,2:1},NUM=[7,11,4,9,2,14],ORT={4:[19,24],3:[50,24],2:[81,24],5:[19,72],6:[50,72],1:[81,72]};
 // Zählt die Punkte aller Sätze zusammen und gibt die Funktion zum Speichern zurück.
 function punkte(r,id,ok,von,el){
  (r.det??={})[id]=[ok,von];const a=Object.values(r.det);r.done=1;r.score=a.reduce((s,x)=>s+x[0],0)+' von '+a.reduce((s,x)=>s+x[1],0);save();
@@ -263,37 +250,34 @@ function satz(el,v,r){
   pl=new YT.Player(q('#ytp'),{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:ytId(v.url),playerVars:{playsinline:1,rel:0,start:C[0].t},events:{onReady:()=>{if(!q('#nm'))return;q('#nm').disabled=false;clip()},onError:()=>{q('#ye').textContent='Dieses Video lässt sich hier nicht abspielen. Sag es bitte deinen Trainern.'}}})}catch(e){q('#ye').textContent=e.message;b.disabled=false;b.textContent='Video laden'}};
  stop=()=>{clearInterval(uhr);try{pl?.destroy()}catch{}};
 }
+// Übungssatz: Punkt für Punkt. Rotiert Smash, und wohin geht die Passeuse?
+function uebung(el,r){
+ const N=10,wer=()=>Array.from({length:N},()=>Math.random()<.5),zahl=(w,sv)=>w.reduce((n,x)=>{if(x&&!sv)n++;sv=x;return n},0);
+ let sv=Math.random()<.5,W;do W=wer();while(zahl(W,sv)<3||zahl(W,sv)>4);
+ const von=N+zahl(W,sv);let n=0,ok=0,a=0,b=0,pos=NUM.map((_,i)=>i+1);for(let k=Math.floor(Math.random()*6);k>0;k--)pos=pos.map(p=>NEXT[p]);
+ el.innerHTML=`<h2>Rotieren wir oder nicht?</h2><p>Ein Satz, Punkt für Punkt und in deinem Tempo. Die Passeuse trägt die Nummer 7.</p><div class="rotg"><div class="ueb"><div class="score"><span id="u1"></span><b id="u3"></b><span id="u2"></span></div><div class="feld"><i></i>${FELD.map(p=>`<button data-k="${p}" aria-label="Position ${p}" disabled style="left:${ORT[p][0]}%;top:${ORT[p][1]}%"><small>${p}</small></button>`).join('')}${NUM.map((x,i)=>`<b class="sp${i?'':' pa'}">${x}</b>`).join('')}<em aria-hidden="true"></em></div></div><div class="stack" id="uf" aria-live="polite"></div></div>`;
+ const q=x=>el.querySelector(x),f=q('#uf'),sp=[...el.querySelectorAll('.sp')],K=[...el.querySelectorAll('.feld button')];
+ const stell=()=>{sp.forEach((e,i)=>{e.style.left=ORT[pos[i]][0]+'%';e.style.top=ORT[pos[i]][1]+'%'});const m=q('.feld em');m.style.left=sv?'93%':'50%';m.style.top=sv?'90%':'3%';q('#u1').textContent='Smash '+a;q('#u2').textContent=b+' Gegner';q('#u3').textContent=sv?'Smash schlägt auf':'Gegner schlägt auf'};
+ const weiter=t=>{f.innerHTML=`<p>${t}</p><div><button class="go" id="uw">${n+1<N?'Nächster Punkt':'Zum Resultat'}</button></div>`;q('#uw').onclick=()=>{n++;n<N?punkt():ende()}};
+ const punkt=()=>{const w=W[n],rotiert=w&&!sv;
+  f.innerHTML=`<p class="note">Punkt ${n+1} von ${N}</p><h3>${sv?'Smash':'Der Gegner'} schlägt auf. Der Punkt geht an ${w?'Smash':'den Gegner'}.</h3><strong>Rotiert Smash jetzt?</strong><div class="row"><button data-j="1">Ja</button><button data-j="">Nein</button></div>`;
+  f.querySelectorAll('[data-j]').forEach(x=>x.onclick=()=>{
+   const g=!!x.dataset.j===rotiert,vor=g?'Richtig. ':'Nicht ganz. ';ok+=g;w?a++:b++;
+   if(!rotiert){const t=w?'Smash hatte den Service schon. Alle bleiben stehen, und dieselbe Spielerin schlägt nochmals auf.':sv?'Der Gegner holt sich den Service, also rotiert nur der Gegner.':'Der Gegner hatte den Service und macht den Punkt. Niemand rotiert.';sv=w;stell();return weiter(vor+t)}
+   f.innerHTML=`<p>${vor}Smash holt sich den Service, also rotieren alle im Uhrzeigersinn um eine Position.</p><h3>Wohin geht die 7?</h3><p>Tippe auf dem Feld auf ihre neue Position.</p>`;
+   K.forEach(k=>{k.disabled=false;k.onclick=()=>{K.forEach(y=>y.disabled=true);const ziel=NEXT[pos[0]],g=+k.dataset.k===ziel;ok+=g;pos=pos.map(p=>NEXT[p]);sv=true;stell();weiter(`${g?'Richtig':'Fast'}, sie geht auf Position ${ziel}. Nummer ${NUM[pos.indexOf(1)]} ist jetzt auf Position 1 und schlägt auf.`)}});
+   if(innerWidth<720)q('.feld').scrollIntoView({block:'center'})
+  })};
+ const ende=()=>{f.innerHTML=`<div class="res">${ok} von ${von} Punkten</div><p><strong>Merke:</strong> Wir rotieren nur, wenn der Gegner aufschlägt und wir den Punkt machen.</p><div><button id="un">Neuer Satz</button></div>`;q('#un').onclick=()=>uebung(el,r);punkte(r,'uebung',ok,von,f)()};
+ stop=()=>{};stell();punkt();
+}
 function rot(A,t){
  const r=rec(t.id),has=SAETZE.length;
  A.innerHTML=`${fbx(r)}<div class="seg" ${has?'':'hidden'}><button data-v="a" aria-pressed="true">Übungssatz</button>${SAETZE.map((v,i)=>`<button data-v="${i}" aria-pressed="false">${E(v.titel)}</button>`).join('')}</div>
- <section id="va" class="stack"><h2>Finde jede Rotation von Smash</h2><p>Smash spielt links in Pink. Die Passeuse trägt die Nummer 7 und startet auf Position 1. Tippe, sobald Smash rotiert, und wähle ihre neue Position.</p>
- <div class="rotg"><div class="court"><div class="score"><span id="s1"></span><b id="clk">0:00</b><span id="s2"></span></div>
- <svg viewBox="0 0 600 300" role="img" aria-label="Spielfeld von oben, Smash links, Gegner rechts"><rect width="600" height="300" fill="#39B3FC"/><rect x="20" y="20" width="560" height="260" fill="#1D4ED8" stroke="#fff" stroke-width="4"/><path d="M207 20V280M393 20V280" stroke="#fff" stroke-width="3"/><path d="M300 6V294" stroke="#fff" stroke-width="7"/>
- ${NUM.map((n,i)=>`<g class="pl" id="u${i}"><circle r="23" fill="#FF4692" stroke="#fff" stroke-width="${i?0:5}"/><text text-anchor="middle" y="8" font-family="Anton,Impact" font-size="22" fill="#fff">${n}</text></g>`).join('')}${OPP.map((n,i)=>`<g class="pl" id="o${i}"><circle r="23" fill="#fff"/><text text-anchor="middle" y="8" font-family="Anton,Impact" font-size="22" fill="#1922BD">${n}</text></g>`).join('')}<circle id="ball" r="10" fill="#FFE45C" stroke="#0B1060" stroke-width="2"/></svg>
- <div class="ctl"><button class="ghost" id="play">Satz starten</button><button class="go" id="hit" disabled>Smash rotiert</button><span id="msg" role="status"></span></div></div>
- <div class="stack"><div id="pk" hidden class="stack"><strong>Wo steht die 7 jetzt?</strong><div class="pick">${[5,4,6,3,1,2].map(p=>`<button data-p="${p}" aria-label="Position ${p}">${p}</button>`).join('')}</div><p class="note">Links ist hinten, rechts ist das Netz.</p></div><h3>Deine Einträge</h3><div id="lst" class="stack" style="gap:5px"></div></div></div><div id="ra" class="stack"></div></section>
+ <section id="va" class="stack"></section>
  <section id="vb" class="stack" hidden></section>${back}`;
- A.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{A.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));const a=b.dataset.v==='a';if(run)toggle();stop();$('va').hidden=!a;$('vb').hidden=a;if(!a)satz($('vb'),SAETZE[+b.dataset.v],r);else{$('vb').innerHTML='';stop=halt}});
- const rows=(el,g,redo)=>{el.innerHTML=g.length?g.map((x,i)=>`<div class="line"><span class="an">${fmt(x[0])}</span><span>Position ${x[1]}</span><button class="ghost" data-x="${i}" aria-label="Eintrag ${fmt(x[0])} löschen">Löschen</button></div>`).join(''):'<p class="note">Noch keine.</p>';el.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{g.splice(+b.dataset.x,1);redo()})};
- let time=0,run=false,last=0,raf=0,mark=0,step=-1,ended=false;const got=[];
- const list=()=>rows($('lst'),got,list);list();
- function draw(){
-  const k=Math.min(Math.floor(time/L),R.length);
-  if(k!==step){step=k;const s=STEP[k];$('s1').textContent='Smash '+s.a;$('s2').textContent=s.b+' Gegner';
-   NUM.forEach((_,i)=>{const[x,y]=spot([1,2,3,4,5,6][i],s.us);$('u'+i).style.transform=`translate(${x}px,${y}px)`});
-   OPP.forEach((_,i)=>{const[x,y]=spot([1,2,3,4,5,6][i],s.th);$('o'+i).style.transform=`translate(${600-x}px,${300-y}px)`});
-   $('msg').textContent=k&&k<R.length?(R[k-1]?'Punkt Smash':'Punkt Gegner'):''}
-  const s=STEP[Math.min(k,R.length-1)],f=(time%L),w=R[Math.min(k,R.length-1)];let x,y;
-  const A0=s.sv?[40,240]:[560,60],seq=[A0,s.sv?[530,150]:[70,150],s.sv?[365,150]:[235,150],s.sv?[150,90]:[450,210],s.sv?[235,150]:[365,150],w?[520,90]:[80,210]];
-  if(f<1.2||ended)[x,y]=A0;else{const q=Math.min((f-1.2)/4.2*5,4.999),i=Math.floor(q),z=q-i;x=seq[i][0]+(seq[i+1][0]-seq[i][0])*z;y=seq[i][1]+(seq[i+1][1]-seq[i][1])*z}
-  $('ball').setAttribute('cx',x);$('ball').setAttribute('cy',y);$('clk').textContent=fmt(time);
- }
- function tick(n){if(!run)return;time+=Math.min((n-last)/1000,.2);last=n;if(time>=END+4){ended=true;run=false;draw();$('play').textContent='Nochmals';$('hit').disabled=true;result($('ra'),SOL,got,0,L-.1,r);return}draw();raf=requestAnimationFrame(tick)}
- function toggle(){if(ended){time=0;got.length=0;ended=false;step=-1;list();$('ra').innerHTML=''}run=!run;$('play').textContent=run?'Pause':'Weiter';$('hit').disabled=!run;$('pk').hidden=true;if(run){last=performance.now();raf=requestAnimationFrame(tick)}}
- $('play').onclick=toggle;
- $('hit').onclick=()=>{mark=time;toggle();$('pk').hidden=false;$('pk').scrollIntoView({block:'nearest'})};
- A.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{got.push([mark,+b.dataset.p]);list();toggle()});
- const halt=()=>{run=false;cancelAnimationFrame(raf)};draw();stop=halt;
+ A.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{A.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));const a=b.dataset.v==='a';stop();$('va').hidden=!a;$('vb').hidden=a;if(!a)satz($('vb'),SAETZE[+b.dataset.v],r);else{$('vb').innerHTML='';uebung($('va'),r)}});
+ uebung($('va'),r);
 }
 addEventListener('hashchange',render);render();
 }
