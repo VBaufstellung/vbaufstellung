@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>U18-Aufgaben — VC Smash Winterthur</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; }
+  /* ---- Site Header ---- */
+  .site-header { position: sticky; top: 0; z-index: 50; background: #1D4ED8; box-shadow: 0 1px 0 rgba(0,0,0,0.08); }
+  .site-header-inner { max-width: 1040px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+  .brand-badge { width: 38px; height: 38px; flex-shrink: 0; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.08; }
+  .brand-text strong { font-size: 15px; font-weight: 800; letter-spacing: 0.2px; }
+  .brand-text small { font-size: 10.5px; font-weight: 600; opacity: 0.85; }
+  .site-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  .site-nav a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 7px; transition: background .15s, color .15s; }
+  .site-nav a:hover { background: rgba(255,255,255,0.14); color: #fff; }
+  .site-nav a.active { background: #fff; color: #1D4ED8; }
+
+  /* ---- Site Footer ---- */
+  .site-footer { margin-top: 30px; border-top: 1px solid #E5E7EB; background: #fff; }
+  .site-footer-inner { max-width: 1040px; margin: 0 auto; padding: 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-size: 11.5px; color: #9CA3AF; }
+  .site-footer-inner a { color: #1D4ED8; text-decoration: none; font-weight: 600; }
+  .site-footer-inner a:hover { text-decoration: underline; }
+</style>
+<link rel="stylesheet" href="smash.css">
+<style>
+input,textarea,select{width:100%;min-height:48px;border:2px solid #9DB6EA;background:#fff;padding:10px 12px;font:inherit;color:inherit}textarea{min-height:104px;resize:vertical}label{display:grid;gap:5px;font-weight:700}
+.btn,main button{cursor:pointer;border:0;min-height:48px;padding:11px 20px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;display:inline-block}
+main .go{background:var(--pink);font:400 23px/1.25 Anton,Impact,sans-serif;padding:13px 46px 13px 20px;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%)}main button:disabled{opacity:.55;cursor:default}
+main .ghost{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+main.wrap{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}main h2,main h3,main p{margin:0}main p{max-width:66ch}.an{font-family:Anton,Impact,sans-serif;line-height:1.2}
+.stack{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.box{background:var(--pale);padding:22px;display:grid;gap:16px}.err{color:#B4004E;font-weight:700}[hidden]{display:none!important}
+.bar{height:16px;background:#DCE7FB}.bar i{display:block;height:100%;background:var(--pink)}
+.task{display:grid;grid-template-columns:150px minmax(0,1fr) auto;align-items:stretch;background:var(--pale);text-decoration:none;color:inherit}
+.task .an{background:var(--pink);color:#fff;font-size:24px;padding:16px;display:flex;align-items:center}.task:nth-child(3n+2) .an{background:var(--blue)}.task:nth-child(3n) .an{background:var(--db)}
+.task div{padding:13px 16px}.task strong{display:block;font-size:18px}.task em{font-style:normal;font-weight:700;padding:16px;align-self:center;color:var(--db)}.task:hover{background:#DCE9FD}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.cards .card{margin:0;background:var(--pale)}.cards .card h3{color:#fff;background:var(--db);padding:9px 16px}.cards .card:nth-child(3n+2) h3{background:var(--pink)}.cards .card:nth-child(3n) h3{background:var(--blue)}.cards .card p{padding:14px 16px 18px}
+main .opt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px #9DB6EA;text-align:left;width:100%}main .opt.ok{background:#D9F6FB;box-shadow:inset 0 0 0 3px #0E7F98}main .opt.no{background:#FFE1ED;box-shadow:inset 0 0 0 3px #C2185B}
+.seg{display:flex;flex-wrap:wrap;gap:8px}main .seg button{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}main .seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.court{background:var(--db);color:#fff}.court svg{display:block;width:100%}.score{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;padding:10px 16px;font:400 24px/1.3 Anton,Impact,sans-serif}.score b{font-weight:400}.score :last-child{text-align:right}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;padding:12px 16px;align-items:center}.ctl .ghost{box-shadow:none}
+.pl{transition:transform .9s}
+.pick{display:grid;grid-template-columns:repeat(2,76px);gap:6px}main .pick button{font:400 26px Anton,Impact,sans-serif;min-height:56px;padding:0}
+.rotg{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;align-items:start}
+.line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;padding:10px 14px;background:var(--pale);align-items:center}.line .an{font-size:20px;color:var(--blue)}main .line button{min-height:44px;padding:6px 12px}
+.res{background:var(--pink);color:#fff;padding:16px 20px;font:400 32px/1.2 Anton,Impact,sans-serif}
+.ent{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px}
+.fb{background:#FFE9F2;padding:14px 16px}
+@media(max-width:720px){.task{grid-template-columns:104px minmax(0,1fr)}.task .an{font-size:19px;padding:12px 10px;grid-row:1/3}.task em{grid-column:2;padding:0 16px 13px;justify-self:start}.rotg{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="index.html" class="brand">
+      <svg class="brand-badge" viewBox="0 0 342.16 342.18" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VC Smash Winterthur Logo"><path fill="#fff" d="M0 156.86c2.85 17.02 2.81 34.81 4.71 54.74.56 4.87 1.57 11.21 7.82 11.34 16.11.23 24.48.01 34.54-.02 7.13-.17 14.77-8.28 16.9-14.94 2.64-11.91-.8-23.83-3.72-35.74-8.29-21.07-16.35-39.24-24.48-58.36-7.38-25.79 7.11-48.26 31.53-69.23 89.63-66.64 206.11-31.43 251.42 45.98 1.99 3.86 9.74.18 7.29-3.95C276.14-4.6 139.02-30.85 49.38 42.19 33.25 55.2 20.05 77.31 15.83 101.75c-1.06 9.88-.55 28.19 8.65 42.45 7.66 14.55 28.4 46.64 23.53 63.79-3.84 8.25-9.42 11.79-18.83 4.98-9.6-7.11-16.36-18.14-21.82-44.03-1.18-7.96-1.47-12.69-7.36-12.08m70.55-33.48c.47 32.88.94 66.67 1.41 99.55h18.83c-.31-29.26-.51-62.89-.83-92.15 9.11-4.74 16.5 1.09 16.36 12.5.16 26.24.21 53.4.37 79.64h19.45c-.16-28.96-.22-58.83-.37-87.79 10.54-9.74 15.09-2.13 14.96 8.6l-.4 49.58c-.52 9.57-2 19.86-8.07 27.49.08 5.22 4.21 4.94 7.53 2.26 20.97-24.33 28.65-84.84 15.53-96.52-9.7-9.03-25.79-9.08-36.76 2.71-11.21-10.45-27.21-12.41-48.01-5.87zm200.81 27.82c-5.15-11.38-14.33-24.15-27.1-23.29-10.58 1.52-5.41 12.64 1.41 20.81l25.89 28.05c8.4 8.99 8.87 25.27 1.88 33.03-8.7 10.63-22.65 14.63-40.95 13.12-8.77.17-15.51-2.1-20.24-6.79-4.57-4.88-6.15-3.23-9.4.73-3.26 4.88-8.31 5.77-12.95 5.78-25.07-.05-29.24-18.59-25.29-30.51 6.21-16.44 14.16-29.36 21.29-44.32 4.65-15.01-4.02-19.77-14.59-23.08-6.43-1.73-8.43-1.44-8-4.07h31.53c3.11-.59 5.46 1.97 7.06 7.69l28.24 79.18c3.45 7.46 21.57 10.13 26.83 2.71 5.24-5.89 2.96-12.17-1.41-18.55-7.06-8.6-14.12-17.19-21.18-25.79-6.21-6.02-10.17-14.01-10.83-24.88 1.5-13.62 9.6-20.42 20.71-20.36l19.11.01c6.07.28 9.56 2.38 10.07 9.94l1.41 19.91c.28.97-3.14 2.01-3.49.68m-75.93 8.8c-.98-2.74-4.97-2.67-5.81 0-3.98 15.87-8.59 26.16-7.57 35.58 1.31 5.54 6.36 8.97 13.98 10.98 8.86 1.04 10.92-9.32 7.97-18.17-2.96-9.55-5.36-18.93-8.57-28.39zm107.2-3.59l1.03 66.52h-20.24l-.08-101.96 39.93-.3c3.97.11 3.83 4.39 1.48 4.52-9.47.96-20.12 4.78-21.65 11.31-1.05 7.11.67 10.58 5.18 10.41 12.39.42 23.5 3.63 27.3 14.48 14.45 30.6 6.29 81.41-36.23 128.61-90.65 86.48-233.98 61.04-287.01-43.69-2.21-4.86 5.73-10.28 9.82-1.43 69.22 126.53 263.71 115.83 299-25.25 4.43-20.63 3.52-39.65-.64-56.88-2.97-12.39-16-12.65-17.89-6.34z"/></svg>
+      <span class="brand-text"><strong>VC Smash</strong><small>Winterthur</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="spielfeld.html">Spielfeld</a>
+      <a href="lernzone.html">Lernzone</a>
+      <a href="aufgaben.html" class="active">U18-Aufgaben</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <svg viewBox="0 0 520 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><polygon points="250,0 520,0 520,400 440,400" fill="#FF4692"/><polygon points="400,0 520,0 520,250 478,250 462,130 424,130" fill="#FD66C3"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="translate(-205 -35)"><circle cx="622" cy="330" r="86" fill="#1D4ED8"/><path d="M622 330C600 300 598 268 610 245M622 330C659 326 688 341 702 361M622 330C607 364 580 383 555 385M593 336C562 312 556 284 566 264M641 308C678 293 700 301 707 317M632 358C626 397 607 412 593 411"/></g></svg>
+  <div class="hero-in"><h1 id="ttl">U18-Aufgaben</h1><p id="sub">Jeden Monat eine kleine Aufgabe, die dich im Volleyball weiterbringt.</p></div>
+</div>
+<div class="strip"><span>VC Smash Winterthur | U18 | Saison 2027/28</span></div>
+
+<main class="wrap" id="app"></main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <span>VC Smash Winterthur — Taktik- &amp; Lern-Tools für alle Teams</span>
+    <a href="https://vc-smash.ch" target="_blank" rel="noopener">vc-smash.ch ↗</a>
+  </div>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const TASKS=[
+{id:'rotationen',m:'September',t:'Rotationen erkennen',min:15,d:'Schau einen Satz und finde jede Rotation.',rot:1},
+{id:'schlaf',m:'Oktober',t:'Schlaf',min:20,d:'Im Schlaf wird aus Training Fortschritt.',
+c:[['Warum er zählt','Im Schlaf erholt sich dein Körper, und dein Gehirn festigt Bewegungen, die du im Training geübt hast.'],['Wie viel du brauchst','Mit 13 bis 18 Jahren empfehlen Schlafmediziner 8 bis 10 Stunden pro Nacht. Jüngere brauchen eher noch mehr.'],['Was hilft','Ähnliche Zeiten, ein dunkles Zimmer und das Handy vor dem Einschlafen weglegen.']],
+q:'Morgen ist Match und du hast schlecht geschlafen. Was stimmt?',o:['Dann spiele ich sicher schlecht.','Eine schlechte Nacht ist nicht schlimm. Wichtig ist, wie ich über die Woche schlafe.','Ich schlafe am Wochenende einfach alles nach.'],a:1,f:'Wann schläfst du gut, und was hält dich manchmal wach?',p:'Diese Woche probiere ich aus',src:'Schlafdauer: Empfehlung der American Academy of Sleep Medicine, 2016'},
+{id:'beobachten',m:'November',t:'Spielerin beobachten',min:25,d:'Schau eine Spielerin an, nicht den Ball.',
+c:[['Such dir jemanden aus','Nimm einen Satz und eine Spielerin auf einer Position, die dich interessiert.'],['Schau ohne Ball','Wo steht sie vor dem Service? Was macht sie, wenn jemand anderes den Ball spielt?'],['Achte auf danach','Was tut sie direkt nach einem Fehler und nach einem Punkt?']],
+q:'Wann siehst du am meisten über ihr Spiel?',o:['Nur wenn sie den Ball berührt.','Auch in der Zeit zwischen ihren Ballkontakten.','Nur beim Angriff.'],a:1,f:'Wen hast du beobachtet, und was ist dir aufgefallen?',p:'Das will ich im Training kopieren'},
+{id:'mental',m:'Dezember',t:'Mental Game',min:20,d:'Was machst du nach einem Fehler?',
+c:[['Fehler gehören dazu','Jede Spielerin macht in jedem Satz Fehler. Entscheidend ist der nächste Ball.'],['Kurzer Reset','Ausatmen, etwas Festes tun, zum Beispiel die Hände abwischen, und ein Wort sagen: «Nächster.»'],['Das Team hilft','Ein Blick oder ein Abklatschen holt dich und andere schneller zurück.']],
+q:'Du hast zwei Services ins Netz geschlagen. Was hilft dir am meisten?',o:['Daran denken, dass es nicht nochmals passieren darf.','Ausatmen und an die eigene Ausführung denken, zum Beispiel an den Ballwurf.','Den nächsten Ball möglichst schnell spielen, damit es vorbei ist.'],a:1,f:'Was denkst du nach einem Fehler, und was würdest du einer Freundin sagen?',p:'Mein Reset geht so'},
+{id:'ernaehrung',m:'Januar',t:'Essen am Matchtag',min:20,d:'Genug Energie für den ganzen Spieltag.',
+c:[['Vor dem Match','Iss etwas, das du kennst und gut verträgst, zum Beispiel Pasta, Reis oder Brot, und lass dir Zeit zum Verdauen.'],['Zwischen den Spielen','Ein Snack wie Banane, Brot oder Riegel und regelmässig trinken.'],['Nach dem Match','Eine normale Mahlzeit, die dir schmeckt. Dein Körper braucht sie, um sich zu erholen und zu wachsen.']],
+q:'Du bist vor dem Match nervös und hast wenig Hunger. Was machst du?',o:['Ich esse nichts, dann bin ich leichter.','Ich nehme etwas Kleines, das ich gut vertrage.','Ich probiere ein neues Sportprodukt aus.'],a:1,f:'Was tut dir an einem Spieltag gut?',p:'Das packe ich fürs nächste Spiel ein'},
+{id:'zyklus',m:'Februar',t:'Zyklus und Sport',min:15,d:'Gut zu wissen, für alle im Team.',
+c:[['Bei jeder anders','Manche haben ihre Periode schon, andere noch nicht. Beides ist in eurem Alter normal.'],['Training mit Periode','Du darfst ganz normal trainieren, wenn du dich gut fühlst. Wenn nicht, sag einfach, dass du es ruhiger angehst.'],['Darüber reden','Starke Schmerzen musst du nicht aushalten. Sprich mit einer Person, der du vertraust, oder mit einer Ärztin. Auch wenn die Periode länger ausbleibt.']],
+q:'Was stimmt?',o:['Mit der Periode darf man keinen Sport machen.','Starke Schmerzen gehören dazu, da muss man durch.','Jede erlebt es anders, und du darfst jederzeit eine Pause brauchen.'],a:2,priv:1}
+];
+const KEY='smash-u18-aufgaben';let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch{}if(!S||typeof S!=='object')S={};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}},rec=id=>(S[id]??={});
+// Für Trainer: hier Link und Lösung eintragen, dann erscheint der YouTube-Satz. Lösung: pro Zeile Minute und neue Position der Passeuse.
+const YT={url:'',sol:`
+`};
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const sec=v=>{const m=/^\s*(\d+)[:.](\d{1,2})\s*$/.exec(v);return m&&+m[2]<60?+m[1]*60+ +m[2]:null};
+const ytOk=u=>/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(u);
+const parseSol=s=>s.split('\n').map(l=>l.trim().split(/\s+/)).map(([a,b])=>[sec(a||''),+b]).filter(([a,b])=>a!=null&&b>=1&&b<=6);
+let stop=()=>{};
+const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
+function head(t,s){$('ttl').textContent=t;$('sub').textContent=s}
+function render(){
+ stop();stop=()=>{};scrollTo(0,0);const A=$('app'),t=TASKS.find(t=>'#'+t.id===location.hash);
+ if(!t)return home(A);
+ head(t.t,t.d);(t.rot?rot:topic)(A,t);
+}
+function home(A){
+ const d=S,n=TASKS.filter(t=>d[t.id]?.done).length,nx=TASKS.find(t=>!d[t.id]?.done);
+ head('U18-Aufgaben','Jeden Monat eine kleine Aufgabe, die dich im Volleyball weiterbringt.');
+ A.innerHTML=`<section class="stack"><h2>${n} von ${TASKS.length} erledigt</h2><div class="bar"><i style="width:${n/TASKS.length*100}%"></i></div><p>Deine Antworten bleiben nur auf diesem Gerät. Niemand sonst kann sie lesen, auch wir Trainer nicht.</p>${nx?`<div><a class="btn go" href="#${nx.id}">Weiter mit: ${nx.t}</a></div>`:''}</section>
+ <section class="stack"><h2>Dein Jahr</h2><div class="stack" style="gap:6px">${TASKS.map(t=>`<a class="task" href="#${t.id}"><span class="an">${t.m}</span><div><strong>${t.t}</strong>${t.d}</div><em>${d[t.id]?.done?'Erledigt'+(d[t.id].score?', '+E(d[t.id].score):''):t.min+' Minuten'}</em></a>`).join('')}</div></section>`;
+}
+const back='<div><a class="btn ghost" href="#start">Zurück zur Übersicht</a></div>';
+function topic(A,t){
+ const r=rec(t.id);
+ A.innerHTML=`<section class="stack"><h2>Kurz lesen</h2><div class="cards">${t.c.map(c=>`<div class="card"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('')}</div>${t.src?`<p class="note">${t.src}</p>`:''}</section>
+ <section class="stack"><h2>${t.q}</h2>${t.o.map((o,i)=>`<button class="opt" data-o="${i}">${o}</button>`).join('')}<p id="qa" role="status"></p></section>
+ ${t.priv?'':`<section class="box"><h2>Deine Gedanken</h2><label>${t.f}<textarea id="tx">${E(r.text)}</textarea></label><label>${t.p}<input id="ty" value="${E(r.tryit)}"></label>
+ <p class="note">Wenn dich etwas belastet, sprich direkt mit uns oder einer Person, der du vertraust.</p></section>`}
+ <div class="row"><button class="go" id="fin">${r.done?'Änderungen speichern':'Aufgabe abschliessen'}</button><p class="err" id="fe" role="alert"></p></div>${back}`;
+ const q=i=>{A.querySelectorAll('.opt').forEach((b,j)=>b.className='opt'+(j===i?(i===t.a?' ok':' no'):''));$('qa').textContent=i===t.a?'Genau.':'Nicht ganz. Lies nochmals oben und versuch es erneut.'};
+ if(r.quiz)q(t.a);
+ A.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.o;if(i===t.a){r.quiz=1;save()}q(i)});
+ if(!t.priv){$('tx').oninput=e=>{r.text=e.target.value;save()};$('ty').oninput=e=>{r.tryit=e.target.value;save()}}
+ $('fin').onclick=()=>{if(!r.quiz)return $('fe').textContent='Beantworte zuerst die Frage oben.';if(!t.priv&&!r.text?.trim())return $('fe').textContent='Schreib noch kurz deine Gedanken auf.';r.done=1;save();go('start')};
+}
+// Übungssatz: 1 = Punkt Smash, 0 = Punkt Gegner. Smash schlägt zuerst auf.
+const R=[0,1,1,0,1,0,0,1,1,0,1,0],L=6,END=R.length*L,NEXT={1:6,6:5,5:4,4:3,3:2,2:1};
+const SOL=[],STEP=[];{let sv=1,p=1,us=0,th=0,a=0,b=0;STEP.push({sv,us,th,a,b});R.forEach((w,i)=>{if(w){a++;if(!sv){us++;p=NEXT[p];SOL.push([(i+1)*L,p])}}else{b++;if(sv)th++}sv=w;STEP.push({sv,us,th,a,b})})}
+const PX={1:[70,240],6:[70,150],5:[70,60],4:[235,60],3:[235,150],2:[235,240]};
+const spot=(start,k)=>{let p=start;for(let i=0;i<k;i++)p=NEXT[p];return PX[p]};
+const NUM=[7,11,4,9,2,14],OPP=[3,8,12,5,10,1];
+function check(sol,got,lo,hi){const used=new Set;return sol.map(([t,p])=>{const i=got.findIndex((g,i)=>!used.has(i)&&g[0]>=t-lo&&g[0]<=t+hi);if(i<0)return{t,p};used.add(i);return{t,p,g:got[i]}})}
+function result(el,sol,got,lo,hi,r){
+ const c=check(sol,got,lo,hi),ok=c.filter(x=>x.g&&x.g[1]===x.p).length,ex=got.length-c.filter(x=>x.g).length;
+ r.done=1;r.score=ok+' von '+sol.length;save();
+ el.innerHTML=`<div class="res">${ok} von ${sol.length} Rotationen richtig</div>${c.map(x=>`<div class="line"><span class="an">${fmt(x.t)}</span><span>Passeuse auf Position ${x.p}</span><strong>${!x.g?'Verpasst':x.g[1]===x.p?'Richtig':'Du hattest '+x.g[1]}</strong></div>`).join('')}${ex?`<p>${ex===1?'Ein Eintrag passt':ex+' Einträge passen'} zu keiner Rotation von Smash. Achtung: Auch das andere Team rotiert.</p>`:''}<p>Merke: Wir rotieren nur, wenn wir den Punkt machen und vorher die anderen aufgeschlagen haben.</p>`;
+ el.scrollIntoView({block:'nearest'});
+}
+function rot(A,t){
+ const r=rec(t.id),has=ytOk(YT.url)&&parseSol(YT.sol).length;r.yt??=[];
+ A.innerHTML=`<div class="seg" ${has?'':'hidden'}><button data-v="a" aria-pressed="true">Übungssatz</button><button data-v="b" aria-pressed="false">YouTube-Satz</button></div>
+ <section id="va" class="stack"><h2>Finde jede Rotation von Smash</h2><p>Smash spielt links in Pink. Die Passeuse trägt die Nummer 7 und startet auf Position 1. Tippe, sobald Smash rotiert, und wähle ihre neue Position.</p>
+ <div class="rotg"><div class="court"><div class="score"><span id="s1"></span><b id="clk">0:00</b><span id="s2"></span></div>
+ <svg viewBox="0 0 600 300" role="img" aria-label="Spielfeld von oben, Smash links, Gegner rechts"><rect width="600" height="300" fill="#39B3FC"/><rect x="20" y="20" width="560" height="260" fill="#1D4ED8" stroke="#fff" stroke-width="4"/><path d="M207 20V280M393 20V280" stroke="#fff" stroke-width="3"/><path d="M300 6V294" stroke="#fff" stroke-width="7"/>
+ ${NUM.map((n,i)=>`<g class="pl" id="u${i}"><circle r="23" fill="#FF4692" stroke="#fff" stroke-width="${i?0:5}"/><text text-anchor="middle" y="8" font-family="Anton,Impact" font-size="22" fill="#fff">${n}</text></g>`).join('')}${OPP.map((n,i)=>`<g class="pl" id="o${i}"><circle r="23" fill="#fff"/><text text-anchor="middle" y="8" font-family="Anton,Impact" font-size="22" fill="#1922BD">${n}</text></g>`).join('')}<circle id="ball" r="10" fill="#FFE45C" stroke="#0B1060" stroke-width="2"/></svg>
+ <div class="ctl"><button class="ghost" id="play">Satz starten</button><button class="go" id="hit" disabled>Smash rotiert</button><span id="msg" role="status"></span></div></div>
+ <div class="stack"><div id="pk" hidden class="stack"><strong>Wo steht die 7 jetzt?</strong><div class="pick">${[5,4,6,3,1,2].map(p=>`<button data-p="${p}" aria-label="Position ${p}">${p}</button>`).join('')}</div><p class="note">Links ist hinten, rechts ist das Netz.</p></div><h3>Deine Einträge</h3><div id="lst" class="stack" style="gap:5px"></div></div></div><div id="ra" class="stack"></div></section>
+ <section id="vb" class="stack" hidden><h2>Satz auf YouTube</h2>${has?`<p>Öffne das Video, notiere die Minute jeder Rotation von Smash und die Position der Passeuse danach. Fünf Sekunden Abweichung sind in Ordnung.</p><div><a class="btn go" href="${E(YT.url)}" target="_blank" rel="noopener">Video öffnen</a></div><form class="ent" id="yf"><input id="ym" placeholder="Minute, z. B. 3:12" aria-label="Minute" required><select id="yp" aria-label="Position der Passeuse">${[1,6,5,4,3,2].map(p=>`<option value="${p}">Position ${p}</option>`).join('')}</select><button>Eintragen</button></form><p class="err" id="ye" role="alert"></p><div id="yl" class="stack" style="gap:5px"></div><div><button class="go" id="yc">Mit Lösung vergleichen</button></div><div id="rb" class="stack"></div>`:''}</section>${back}`;
+ A.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{A.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('va').hidden=b.dataset.v!=='a';$('vb').hidden=b.dataset.v==='a';if(run)toggle()});
+ const rows=(el,g,redo)=>{el.innerHTML=g.length?g.map((x,i)=>`<div class="line"><span class="an">${fmt(x[0])}</span><span>Position ${x[1]}</span><button class="ghost" data-x="${i}" aria-label="Eintrag ${fmt(x[0])} löschen">Löschen</button></div>`).join(''):'<p class="note">Noch keine.</p>';el.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{g.splice(+b.dataset.x,1);redo()})};
+ let time=0,run=false,last=0,raf=0,mark=0,step=-1,ended=false;const got=[];
+ const list=()=>rows($('lst'),got,list);list();
+ function draw(){
+  const k=Math.min(Math.floor(time/L),R.length);
+  if(k!==step){step=k;const s=STEP[k];$('s1').textContent='Smash '+s.a;$('s2').textContent=s.b+' Gegner';
+   NUM.forEach((_,i)=>{const[x,y]=spot([1,2,3,4,5,6][i],s.us);$('u'+i).style.transform=`translate(${x}px,${y}px)`});
+   OPP.forEach((_,i)=>{const[x,y]=spot([1,2,3,4,5,6][i],s.th);$('o'+i).style.transform=`translate(${600-x}px,${300-y}px)`});
+   $('msg').textContent=k&&k<R.length?(R[k-1]?'Punkt Smash':'Punkt Gegner'):''}
+  const s=STEP[Math.min(k,R.length-1)],f=(time%L),w=R[Math.min(k,R.length-1)];let x,y;
+  const A0=s.sv?[40,240]:[560,60],seq=[A0,s.sv?[530,150]:[70,150],s.sv?[365,150]:[235,150],s.sv?[150,90]:[450,210],s.sv?[235,150]:[365,150],w?[520,90]:[80,210]];
+  if(f<1.2||ended)[x,y]=A0;else{const q=Math.min((f-1.2)/4.2*5,4.999),i=Math.floor(q),z=q-i;x=seq[i][0]+(seq[i+1][0]-seq[i][0])*z;y=seq[i][1]+(seq[i+1][1]-seq[i][1])*z}
+  $('ball').setAttribute('cx',x);$('ball').setAttribute('cy',y);$('clk').textContent=fmt(time);
+ }
+ function tick(n){if(!run)return;time+=Math.min((n-last)/1000,.2);last=n;if(time>=END+4){ended=true;run=false;draw();$('play').textContent='Nochmals';$('hit').disabled=true;result($('ra'),SOL,got,0,L-.1,r);return}draw();raf=requestAnimationFrame(tick)}
+ function toggle(){if(ended){time=0;got.length=0;ended=false;step=-1;list();$('ra').innerHTML=''}run=!run;$('play').textContent=run?'Pause':'Weiter';$('hit').disabled=!run;$('pk').hidden=true;if(run){last=performance.now();raf=requestAnimationFrame(tick)}}
+ $('play').onclick=toggle;
+ $('hit').onclick=()=>{mark=time;toggle();$('pk').hidden=false;$('pk').scrollIntoView({block:'nearest'})};
+ A.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{got.push([mark,+b.dataset.p]);list();toggle()});
+ draw();stop=()=>{run=false;cancelAnimationFrame(raf)};
+ if(has){const yl=()=>{r.yt.sort((a,b)=>a[0]-b[0]);save();rows($('yl'),r.yt,yl)};yl();
+  $('yf').onsubmit=e=>{e.preventDefault();const s=sec($('ym').value);if(s==null)return $('ye').textContent='Schreib die Minute so: 3:12';$('ye').textContent='';r.yt.push([s,+$('yp').value]);$('ym').value='';yl()};
+  $('yc').onclick=()=>result($('rb'),parseSol(YT.sol),r.yt,5,5,r)}
+}
+addEventListener('hashchange',render);render();
+}
+</script>
+</body>
+</html>

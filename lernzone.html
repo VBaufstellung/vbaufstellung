@@ -178,6 +178,7 @@
   }
   .wip-box b { color: #92400E; }
 </style>
+<link rel="stylesheet" href="smash.css">
 </head>
 <body>
 
@@ -189,17 +190,22 @@
     </a>
     <nav class="site-nav">
       <a href="index.html">Home</a>
-      <a href="spielfeld.html">Spielfeld-Tool</a>
+      <a href="spielfeld.html">Spielfeld</a>
       <a href="lernzone.html" class="active">Lernzone</a>
+      <a href="aufgaben.html">U18-Aufgaben</a>
     </nav>
   </div>
 </header>
 
-<div class="wrap">
-  <h1>Lernzone</h1>
-  <p class="sub">VC Smash Winterthur &middot; Grundposition, Basisposition &amp; Annahme verstehen und üben</p>
+<div class="hero">
+  <svg viewBox="0 0 520 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><polygon points="250,0 520,0 520,400 440,400" fill="#FF4692"/><polygon points="400,0 520,0 520,250 478,250 462,130 424,130" fill="#FD66C3"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="translate(-205 -35)"><circle cx="622" cy="330" r="86" fill="#1D4ED8"/><path d="M622 330C600 300 598 268 610 245M622 330C659 326 688 341 702 361M622 330C607 364 580 383 555 385M593 336C562 312 556 284 566 264M641 308C678 293 700 301 707 317M632 358C626 397 607 412 593 411"/></g></svg>
+  <div class="hero-in"><h1>Lernzone</h1><p>Grundposition, Basisposition und Annahme verstehen und üben.</p></div>
+</div>
+<div class="strip"><nav aria-label="Abschnitte"><a href="#kompass">Kompass</a><a href="#begriffe">Begriffe</a><a href="#positionen">Positionen</a><a href="#rotationen">Rotationen</a><a href="#annahme">Annahme</a><a href="#quiz">Quiz</a><a href="#angriff">Angriff</a></nav></div>
 
-  <div class="card">
+<div class="wrap">
+
+  <div class="card sys">
     <div class="toolbar">
       <label>Team / System:
         <select id="selSystem"></select>
@@ -210,7 +216,7 @@
   </div>
 
   <!-- KOMPASS -->
-  <div class="card">
+  <div class="card" id="kompass">
     <h2>Spielphasen-Kompass</h2>
     <p class="sub">Wo befinden wir uns im Ballwechsel &mdash; und was kommt als N&auml;chstes? Klicke auf einen Bereich, ziehe die Nadel (Team A / Team B) oder gehe mit den Pfeilen Schritt f&uuml;r Schritt durch den Ballwechsel.</p>
     <div class="kz-toolbar">
@@ -234,13 +240,13 @@
   </div>
 
   <!-- BEGRIFFE -->
-  <div class="card">
+  <div class="card" id="begriffe">
     <h2>Begriffe</h2>
     <div id="accWrap"></div>
   </div>
 
   <!-- GRUND VS BASIS -->
-  <div class="card">
+  <div class="card" id="positionen">
     <h2>Grundposition vs. Basisposition</h2>
     <div class="toolbar" id="gbRotationToolbar">
       <label>Rotation / Zuspiel:
@@ -263,7 +269,7 @@
   </div>
 
   <!-- ALLE ROTATIONEN UEBERSICHT -->
-  <div class="card">
+  <div class="card" id="rotationen">
     <h2>Alle Rotationen im Überblick</h2>
     <p class="sub">Wähle eine Rotation und dreh die Karten um &mdash; so vergleichst du Grundposition, Basisposition und Annahme.</p>
     <div class="toolbar" id="overviewRotationToolbar">
@@ -276,7 +282,7 @@
   </div>
 
   <!-- ANNAHME UEBUNG -->
-  <div class="card">
+  <div class="card" id="annahme">
     <h2>Annahme-Positionen üben</h2>
     <p class="sub">Wähle eine Rotation, zieh die Spielerinnen dorthin, wo sie in der Annahme stehen, und prüf deine Aufstellung. Stimmt alles, geht es automatisch zur nächsten Rotation weiter. Kommst du nicht weiter, kannst du rechts die Vorlage aufdecken.</p>
     <div class="toolbar" id="annahmeTabs"></div>
@@ -314,7 +320,7 @@
   </div>
 
   <!-- QUIZ -->
-  <div class="card">
+  <div class="card" id="quiz">
     <h2>Quiz</h2>
     <div class="quiz-status" id="quizStatus"></div>
     <div id="quizBody"></div>
@@ -325,7 +331,7 @@
   </div>
 
   <!-- ANGRIFFSOPTIONEN (WIP) -->
-  <div class="card">
+  <div class="card" id="angriff">
     <h2>Angriffsoptionen &amp; Begriffe<span class="wip-badge">Work in Progress</span></h2>
     <p class="sub">Angriffsvarianten (z. B. Diagonal-/Parallelangriff, Lob, Pipe, Kurzball etc.) und die zugehörigen Begriffe &mdash; einheitlich für alle Teams des Vereins.</p>
     <div class="wip-box">
@@ -1257,7 +1263,7 @@
       const t = document.createElementNS(NS, "text");
       t.setAttribute("text-anchor", "middle"); t.setAttribute("dy", "5");
       t.setAttribute("font-size", "12.5"); t.setAttribute("font-weight", "700");
-      t.setAttribute("fill", "#1D4ED8"); t.textContent = p.label;
+      t.setAttribute("fill", (p.color || "").toUpperCase() === "#2563EB" ? "#FFFFFF" : "#1D4ED8"); t.textContent = p.label;
       g.appendChild(t);
       if (p.num) {
         const nb = document.createElementNS(NS, "circle");
