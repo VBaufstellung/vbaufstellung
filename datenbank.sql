@@ -47,8 +47,10 @@ revoke all on all tables in schema u18 from public;
 
 -- Hilfsfunktionen (nicht von aussen aufrufbar)
 create or replace function u18.startpasswort() returns text language sql volatile set search_path = '' as $$
-  select string_agg(substr('abcdefghkmnpqrstuvwxyz23456789', get_byte(b, i) % 30 + 1, 1), '' order by i)
-  from (select extensions.gen_random_bytes(10) b) x, generate_series(0, 9) i $$;
+  -- zwei Wörter und drei Ziffern, zum Beispiel netz-sonne-482; gilt nur bis zum ersten Login
+  select w[get_byte(b, 0) % 32 + 1] || '-' || w[get_byte(b, 1) % 32 + 1] || '-' || (100 + (get_byte(b, 2) * 256 + get_byte(b, 3)) % 900)
+  from (select extensions.gen_random_bytes(4) b, array['ball','netz','block','pass','feld','punkt','satz','halle','sonne','wolke','berg','wald','fluss','stern','mond','regen',
+    'tiger','adler','fuchs','panda','delfin','igel','biene','koala','apfel','mango','birne','melone','kiwi','brot','suppe','pizza'] w) x $$;
 create or replace function u18.wer(p_token text, p_trainer boolean default false) returns u18.person
 language plpgsql stable set search_path = '' as $$
 declare p u18.person;
