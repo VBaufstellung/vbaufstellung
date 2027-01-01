@@ -171,7 +171,7 @@ language plpgsql security definer set search_path = '' as $$
 begin
   perform u18.wer(p_token, true);
   if p_url <> '' and p_url !~ '^https://(www\.|m\.)?(youtube\.com|youtu\.be)/' or length(p_url) > 300 or length(p_loesung) > 2000 then raise exception 'VIDEO'; end if;
-  update u18.video set url = p_url, loesung = p_loesung;
+  update u18.video set url = p_url, loesung = p_loesung where eins;
 end $$;
 
 revoke execute on all functions in schema u18 from public;
