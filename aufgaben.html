@@ -34,7 +34,7 @@ input,textarea,select{width:100%;min-height:48px;border:2px solid #9DB6EA;backgr
 main .go{background:var(--pink);font:400 23px/1.25 Anton,Impact,sans-serif;padding:13px 46px 13px 20px;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%)}main button:disabled{opacity:.55;cursor:default}
 main .ghost{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
 main.wrap{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}main h2,main h3,main p{margin:0}main p{max-width:66ch}.an{font-family:Anton,Impact,sans-serif;line-height:1.2}
-.stack{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.box{background:var(--pale);padding:22px;display:grid;gap:16px}.form{max-width:520px}.fb{background:#FFE9F2;padding:16px 20px}.zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}.mx{display:grid;gap:4px}.mr{display:grid;grid-template-columns:minmax(84px,1.5fr) repeat(6,minmax(0,1fr));gap:4px;text-align:center}.mr>*{background:var(--pale);padding:10px 2px;min-height:46px;display:grid;place-items:center;font-size:14px}.mr .an{font-size:17px;background:var(--db);color:#fff}main .mr button{background:var(--blue);justify-items:start;padding:8px 10px;font-size:15px;overflow-wrap:anywhere}.mr .d{background:var(--tk);color:#0B1060;font-weight:700}
+.stack{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.box{background:var(--pale);padding:22px;display:grid;gap:16px}.form{max-width:520px}.yt{position:relative;aspect-ratio:16/9;background:#0B1060}.yt>*{position:absolute;inset:0;width:100%;height:100%;border:0}.yt div{display:grid;place-content:center;justify-items:center;gap:12px;padding:16px;color:#fff;text-align:center;font-size:14px}.pick.sechs{grid-template-columns:repeat(3,76px)}main .pick button:disabled{opacity:.6}.line.vid{grid-template-columns:minmax(0,1fr) auto auto}@media(max-width:520px){.line.vid{grid-template-columns:1fr 1fr}.line.vid span{grid-column:1/-1}}.fb{background:#FFE9F2;padding:16px 20px}.zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}.mx{display:grid;gap:4px}.mr{display:grid;grid-template-columns:minmax(84px,1.5fr) repeat(6,minmax(0,1fr));gap:4px;text-align:center}.mr>*{background:var(--pale);padding:10px 2px;min-height:46px;display:grid;place-items:center;font-size:14px}.mr .an{font-size:17px;background:var(--db);color:#fff}main .mr button{background:var(--blue);justify-items:start;padding:8px 10px;font-size:15px;overflow-wrap:anywhere}.mr .d{background:var(--tk);color:#0B1060;font-weight:700}
 .err{color:#B4004E;font-weight:700}[hidden]{display:none!important}
 .bar{height:16px;background:#DCE7FB}.bar i{display:block;height:100%;background:var(--pink)}
 .task{display:grid;grid-template-columns:150px minmax(0,1fr) auto;align-items:stretch;background:var(--pale);text-decoration:none;color:inherit}
@@ -93,7 +93,7 @@ main .opt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px #9DB6EA;te
 {
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const TASKS=[
-{id:'rotationen',m:'September',t:'Rotationen erkennen',min:15,d:'Schau einen Satz und finde jede Rotation.',rot:1},
+{id:'rotationen',m:'September',t:'Rotationen erkennen',min:15,d:'Erkenne, in welcher Rotation ein Team steht.',rot:1},
 {id:'schlaf',m:'Oktober',t:'Schlaf',min:20,d:'Im Schlaf wird aus Training Fortschritt.',
 c:[['Warum er zählt','Im Schlaf erholt sich dein Körper, und dein Gehirn festigt Bewegungen, die du im Training geübt hast.'],['Wie viel du brauchst','Mit 13 bis 18 Jahren empfehlen Schlafmediziner 8 bis 10 Stunden pro Nacht. Jüngere brauchen eher noch mehr.'],['Was hilft','Ähnliche Zeiten, ein dunkles Zimmer und das Handy vor dem Einschlafen weglegen.']],
 q:'Morgen ist Match und du hast schlecht geschlafen. Was stimmt?',o:['Dann spiele ich sicher schlecht.','Eine schlechte Nacht ist nicht schlimm. Wichtig ist, wie ich über die Woche schlafe.','Ich schlafe am Wochenende einfach alles nach.'],a:1,f:'Wann schläfst du gut, und was hält dich manchmal wach?',p:'Diese Woche probiere ich aus',src:'Schlafdauer: Empfehlung der American Academy of Sleep Medicine, 2016'},
@@ -113,11 +113,11 @@ q:'Was stimmt?',o:['Mit der Periode darf man keinen Sport machen.','Starke Schme
 // Ohne Eintrag in konfig.js läuft die Seite ohne Login, und alles bleibt auf dem Gerät.
 const K=typeof U18_KONFIG==='object'?U18_KONFIG:{},ON=!!(K.url&&K.key),LK='smash-u18-login';
 const lies=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},schreib=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let ICH=ON?lies(LK):null,S={},YT={url:'',sol:''},geladen=false;
+let ICH=ON?lies(LK):null,S={},SAETZE=[],geladen=false;
 const KEY=()=>'smash-u18-aufgaben'+(ICH?'-'+ICH.id:'');
 const holeS=()=>{const x=lies(KEY());S=x&&typeof x==='object'?x:{}};holeS();
 const save=()=>schreib(KEY(),S),rec=id=>(S[id]??={});
-const FEHLER={FALSCH:'Name oder Passwort stimmt nicht.',GESPERRT:'Zu viele Versuche. Warte fünf Minuten und probier es nochmals.',PW_KURZ:'Nimm mindestens 8 Zeichen, nicht deinen Namen und nicht das alte Passwort.',NAME:'Der Name braucht 2 bis 24 Zeichen.',NAME_BESETZT:'Diesen Namen gibt es schon. Nimm zum Beispiel den ersten Buchstaben vom Nachnamen dazu.',SELBST:'Dich selbst kannst du nicht löschen.',VERBOTEN:'Das darf nur ein Trainer.',VIDEO:'Bitte einen YouTube-Link eintragen.'};
+const FEHLER={FALSCH:'Name oder Passwort stimmt nicht.',GESPERRT:'Zu viele Versuche. Warte fünf Minuten und probier es nochmals.',PW_KURZ:'Nimm mindestens 8 Zeichen, nicht deinen Namen und nicht das alte Passwort.',NAME:'Der Name braucht 2 bis 24 Zeichen.',NAME_BESETZT:'Diesen Namen gibt es schon. Nimm zum Beispiel den ersten Buchstaben vom Nachnamen dazu.',SELBST:'Dich selbst kannst du nicht löschen.',VERBOTEN:'Das darf nur ein Trainer.',VIDEO:'Das konnte nicht gespeichert werden. Prüf Titel, Link und Zeiten.'};
 async function rpc(f,a={},mitToken=true){
  let x,d;
  try{
@@ -132,10 +132,10 @@ async function rpc(f,a={},mitToken=true){
 }
 async function ab(){try{await rpc('abmelden')}catch{}ICH=null;schreib(LK,null);geladen=false;TEAM=null;wahl=null;holeS();go('start')}
 // Schickt eine fertige Aufgabe an die Datenbank. Private Gedanken verlassen das Gerät nicht.
-const sync=(id,r)=>!ICH||ICH.rolle==='trainer'?Promise.resolve():rpc('speichern',{p_aufgabe:id,p_punkte:r.score||null,p_geteilt:!!r.share,p_gedanken:r.share?r.text||'':null,p_vorhaben:r.share?r.tryit||'':null});
+const sync=(id,r)=>!ICH||ICH.rolle==='trainer'?Promise.resolve():rpc('speichern',{p_aufgabe:id,p_punkte:r.score||null,p_geteilt:!!r.share,p_gedanken:r.share?r.text||'':null,p_vorhaben:r.share?r.tryit||'':null,p_details:r.det||null});
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const sec=v=>{const m=/^\s*(\d+)[:.](\d{1,2})\s*$/.exec(v);return m&&+m[2]<60?+m[1]*60+ +m[2]:null};
-const ytOk=u=>/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(u);
+const ytId=u=>/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})(?![\w-])/.exec(u)?.[1];
 const parseSol=s=>s.split('\n').map(l=>l.trim().split(/\s+/)).map(([a,b])=>[sec(a||''),+b]).filter(([a,b])=>a!=null&&b>=1&&b<=6);
 let stop=()=>{};
 const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
@@ -165,33 +165,37 @@ async function tu(form,err,f){const b=form.querySelectorAll('button');err.textCo
 async function laden(A){
  A.innerHTML='<p role="status">Wird geladen ...</p>';const wer=ICH;
  try{
-  if(ICH.rolle==='trainer'){TEAM=await rpc('team');YT={url:TEAM.video.url,sol:TEAM.video.loesung}}
-  else{const d=await rpc('stand');YT={url:d.video.url,sol:d.video.loesung};
+  if(ICH.rolle==='trainer'){TEAM=await rpc('team');SAETZE=TEAM.saetze}
+  else{const d=await rpc('stand');SAETZE=d.saetze;
    TASKS.forEach(t=>{if(S[t.id]){delete S[t.id].done;delete S[t.id].fb}});
-   d.arbeiten.forEach(a=>{const r=rec(a.aufgabe);r.done=1;r.quiz=1;r.score=a.punkte;r.fb=a.feedback;r.share=a.geteilt?1:0;if(a.geteilt&&!r.text){r.text=a.gedanken;r.tryit=a.vorhaben}});save()}
+   d.arbeiten.forEach(a=>{const r=rec(a.aufgabe);r.done=1;r.quiz=1;r.score=a.punkte;r.det=a.details||undefined;r.fb=a.feedback;r.share=a.geteilt?1:0;if(a.geteilt&&!r.text){r.text=a.gedanken;r.tryit=a.vorhaben}});save()}
   if(wer!==ICH)return;geladen=true;render();
  }catch(e){if(ICH&&wer===ICH){A.innerHTML=`<p class="err" role="alert">${E(e.message)}</p><div class="row"><button id="nn">Nochmals versuchen</button><button class="ghost" id="na">Abmelden</button></div>`;$('nn').onclick=()=>laden(A);$('na').onclick=ab}}
 }
-let TEAM=null,wahl=null,neuPw=null;
+let TEAM=null,wahl=null,vwahl=null,neuPw=null;
 function team(A){
  head('Team U18','Wer ist dran, wer braucht einen Anstoss und wer verdient ein Lob?');
- const P=TEAM.personen.filter(p=>p.rolle!=='trainer'),T=TEAM.personen.filter(p=>p.rolle==='trainer'),w=(p,t)=>TEAM.arbeiten.find(a=>a.person===p&&a.aufgabe===t),x=TEAM.personen.find(p=>p.id===wahl);
+ const P=TEAM.personen.filter(p=>p.rolle!=='trainer'),T=TEAM.personen.filter(p=>p.rolle==='trainer'),w=(p,t)=>TEAM.arbeiten.find(a=>a.person===p&&a.aufgabe===t),x=TEAM.personen.find(p=>p.id===wahl),vs=SAETZE.find(v=>v.id===vwahl);
  A.innerHTML=`${neuPw?`<section class="fb" id="np"><h3>Startpasswort für ${E(neuPw.n)}</h3><p class="an" style="font-size:30px;letter-spacing:.06em">${E(neuPw.p)}</p><p>Schreib es jetzt auf, es wird nur einmal angezeigt. Beim ersten Login wählt ${E(neuPw.n)} ein eigenes Passwort.</p></section>`:''}
  <section class="stack"><h2>Stand der Aufgaben</h2>${P.length?`<div class="mx"><div class="mr"><span class="an">Name</span>${TASKS.map(t=>`<span class="an" title="${t.t}">${t.m.slice(0,3)}</span>`).join('')}</div>${P.map(p=>`<div class="mr"><button data-n="${p.id}">${E(p.name)}</button>${TASKS.map(t=>{const a=w(p.id,t.id);return a?`<span class="d">${a.punkte?E(a.punkte.replace(' von ','/')):'Ja'}</span>`:'<span aria-label="offen">–</span>'}).join('')}</div>`).join('')}</div><p class="note">Tippe auf einen Namen, um Antworten zu lesen und Feedback zu geben.</p>`:'<p>Noch keine Spielerinnen. Füge unten die erste hinzu.</p>'}</section>
- ${x?`<section class="box" id="dt"><h2>${E(x.name)}</h2>${x.neu?'<p>Hat sich noch nicht mit eigenem Passwort angemeldet.</p>':''}${x.rolle==='trainer'?'':TASKS.filter(t=>w(x.id,t.id)).map(t=>{const a=w(x.id,t.id);return`<form class="stack" data-f="${t.id}"><h3>${t.t}${a.punkte?', '+E(a.punkte):''}</h3>${t.rot||t.priv?'':a.geteilt?`<p style="white-space:pre-wrap">${E(a.gedanken)}</p><p><strong>${t.p}:</strong> ${E(a.vorhaben)||'nichts eingetragen'}</p>`:'<p class="note">Sie hat ihre Gedanken für sich behalten.</p>'}<label>Dein Feedback<input maxlength="1000" value="${E(a.feedback)}"></label><div class="row"><button>Feedback speichern</button><span role="status"></span></div></form>`}).join('')||'<p>Noch keine Aufgabe abgeschlossen.</p>'}
+ ${x?`<section class="box" id="dt"><h2>${E(x.name)}</h2>${x.neu?'<p>Hat sich noch nicht mit eigenem Passwort angemeldet.</p>':''}${x.rolle==='trainer'?'':TASKS.filter(t=>w(x.id,t.id)).map(t=>{const a=w(x.id,t.id);return`<form class="stack" data-f="${t.id}"><h3>${t.t}${a.punkte?', '+E(a.punkte):''}</h3>${t.rot?Object.entries(a.details||{}).map(([k,v])=>`<p>${E(k==='uebung'?'Übungssatz':SAETZE.find(z=>z.id===k)?.titel||'Gelöschtes Video')}: ${E(v[0])} von ${E(v[1])}</p>`).join(''):t.priv?'':a.geteilt?`<p style="white-space:pre-wrap">${E(a.gedanken)}</p><p><strong>${t.p}:</strong> ${E(a.vorhaben)||'nichts eingetragen'}</p>`:'<p class="note">Sie hat ihre Gedanken für sich behalten.</p>'}<label>Dein Feedback<input maxlength="1000" value="${E(a.feedback)}"></label><div class="row"><button>Feedback speichern</button><span role="status"></span></div></form>`}).join('')||'<p>Noch keine Aufgabe abgeschlossen.</p>'}
  <form class="row" id="vf"><button type="button" class="ghost" id="rs">Neues Startpasswort</button>${x.id===ICH.id?'':'<button type="button" class="ghost" id="wg">Löschen</button>'}<span class="err" id="ve" role="alert"></span></form></section>`:''}
  <div class="zwei"><form class="box" id="nu"><h2>Person hinzufügen</h2><label>Name<input id="un" required minlength="2" maxlength="24" autocomplete="off"></label><label>Rolle<select id="ur"><option value="">Spielerin</option><option value="1">Trainer</option></select></label><p class="note">Vorname reicht. Bitte erst eintragen, wenn die Eltern einverstanden sind.</p><p class="err" id="ue" role="alert"></p><div><button class="go">Hinzufügen</button></div></form>
- <form class="box" id="yt"><h2>YouTube-Satz</h2><label>Link zum Video<input id="yu" value="${E(YT.url)}" placeholder="https://www.youtube.com/watch?v=..."></label><label>Lösung: pro Zeile Minute und neue Position der Passeuse<textarea id="ys" placeholder="1:45 6&#10;3:12 5">${E(YT.sol)}</textarea></label><p class="err" id="yo" role="alert"></p><div><button class="go">Speichern</button></div></form></div>
+ <form class="box" id="yt"><h2>${vs?'Video bearbeiten':'Video hinzufügen'}</h2><label>Titel<input id="yt1" maxlength="80" required value="${E(vs?.titel)}" placeholder="Türkei gegen Brasilien"></label><label>YouTube-Link<input id="yu" required value="${E(vs?.url)}" placeholder="https://www.youtube.com/watch?v=..."></label><label>Welches Team, welche Nummern?<input id="yi" maxlength="400" value="${E(vs?.info)}" placeholder="Türkei in Rot, vorne im Bild. Passeuse 12, Diagonale 4"></label><label>Nummer der Diagonalen (für die Zusatzfrage)<input id="yd" inputmode="numeric" maxlength="2" value="${E(vs?.dia)}"></label><label>Clips: pro Zeile Startzeit und Position der Passeuse<textarea id="ys" required placeholder="0:43 6&#10;2:00 5">${E(vs?.clips)}</textarea></label><p class="err" id="yo" role="alert"></p><div class="row"><button class="go">Speichern</button>${vs?'<button type="button" class="ghost" id="yx">Abbrechen</button>':''}</div></form></div>
+ <section class="stack"><h2>Videos</h2>${SAETZE.length?SAETZE.map(v=>`<div class="line vid"><span><strong>${E(v.titel)}</strong><br>${parseSol(v.clips).length} Clips</span><button class="ghost" data-ve="${v.id}">Bearbeiten</button><button class="ghost" data-vw="${v.id}">Löschen</button></div>`).join(''):'<p>Noch keine Videos.</p>'}</section>
  <section class="stack"><h2>Trainer</h2><div class="row">${T.map(p=>`<button class="ghost" data-n="${p.id}">${E(p.name)}</button>`).join('')}</div></section>
  <section class="stack"><h2>Aufgaben ansehen</h2><div class="row">${TASKS.map(t=>`<a class="btn ghost" href="#${t.id}">${t.t}</a>`).join('')}</div></section>
  <div class="row"><button class="ghost" id="neu">Aktualisieren</button><a class="btn ghost" href="#passwort">Mein Passwort ändern</a><button class="ghost" id="ab">Abmelden</button></div>`;
- const neu=async()=>{TEAM=await rpc('team');if(ICH&&!TASKS.some(t=>'#'+t.id===location.hash))team(A)},zeig=()=>$('np')?.scrollIntoView({block:'center'});
+ const neu=async()=>{TEAM=await rpc('team');SAETZE=TEAM.saetze;if(ICH&&!TASKS.some(t=>'#'+t.id===location.hash))team(A)},zeig=()=>$('np')?.scrollIntoView({block:'center'});
  A.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{wahl=b.dataset.n;neuPw=null;team(A);$('dt').scrollIntoView({block:'start'})});
  A.querySelectorAll('[data-f]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const o=f.querySelector('[role=status]'),v=f.querySelector('input').value;tu(f,o,async()=>{await rpc('feedback',{p_person:wahl,p_aufgabe:f.dataset.f,p_text:v});w(wahl,f.dataset.f).feedback=v;o.textContent='Gespeichert.'})});
  if(x){$('rs').onclick=()=>tu($('vf'),$('ve'),async()=>{const p=await rpc('person_reset',{p_person:x.id});if(x.id===ICH.id){ICH=null;schreib(LK,null);geladen=false;A.innerHTML=`<section class="fb"><h3>Dein neues Startpasswort</h3><p class="an" style="font-size:30px">${E(p)}</p><p>Schreib es auf und lade dann die Seite neu.</p></section>`;return}neuPw={n:x.name,p};await neu();zeig()});
   if($('wg')){let sicher=false;$('wg').onclick=()=>{if(!sicher){sicher=true;$('wg').textContent='Wirklich löschen?';$('ve').textContent='Alle Antworten von '+x.name+' gehen verloren.';return}tu($('vf'),$('ve'),async()=>{await rpc('person_weg',{p_person:x.id});wahl=neuPw=null;await neu()})}}}
  $('nu').onsubmit=e=>{e.preventDefault();tu(e.target,$('ue'),async()=>{const n=$('un').value.trim(),p=await rpc('person_neu',{p_name:n,p_trainer:!!$('ur').value});neuPw={n,p};wahl=null;await neu();zeig()})};
- $('yt').onsubmit=e=>{e.preventDefault();tu(e.target,$('yo'),async()=>{const u=$('yu').value.trim(),s=$('ys').value,k=parseSol(s).length,l=s.split('\n').filter(x=>x.trim()).length;if(u&&(!ytOk(u)||!k||k<l))throw Error('Bitte einen YouTube-Link und jede Zeile im Format «3:12 5» eintragen.');await rpc('video',{p_url:u,p_loesung:s});YT={url:u,sol:s};$('yo').textContent=u?`Gespeichert, mit ${k} ${k===1?'Rotation':'Rotationen'}.`:'Gespeichert, ohne Video.'})};
+ $('yt').onsubmit=e=>{e.preventDefault();tu(e.target,$('yo'),async()=>{const u=$('yu').value.trim(),c=$('ys').value.trim(),k=parseSol(c).length,l=c.split('\n').filter(x=>x.trim()).length;if(!ytId(u))throw Error('Bitte einen YouTube-Link eintragen.');if(!k||k<l)throw Error('Bitte jede Zeile im Format «3:12 5» eintragen.');await rpc('satz',{p_id:vwahl,p_titel:$('yt1').value,p_url:u,p_info:$('yi').value.trim(),p_dia:$('yd').value.trim(),p_clips:c});vwahl=null;await neu()})};
+ if(vs)$('yx').onclick=()=>{vwahl=null;team(A)};
+ A.querySelectorAll('[data-ve]').forEach(b=>b.onclick=()=>{vwahl=b.dataset.ve;team(A);$('yt').scrollIntoView({block:'start'})});
+ A.querySelectorAll('[data-vw]').forEach(b=>b.onclick=async()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Wirklich löschen?';return}b.disabled=true;try{await rpc('satz_weg',{p_id:b.dataset.vw});vwahl=null;await neu()}catch(e){b.textContent=e.message}});
  $('neu').onclick=e=>neu().catch(f=>e.target.textContent=f.message);$('ab').onclick=ab;
 }
 function home(A){
@@ -228,21 +232,48 @@ const NUM=[7,11,4,9,2,14],OPP=[3,8,12,5,10,1];
 function check(sol,got,lo,hi){const used=new Set;return sol.map(([t,p])=>{const i=got.findIndex((g,i)=>!used.has(i)&&g[0]>=t-lo&&g[0]<=t+hi);if(i<0)return{t,p};used.add(i);return{t,p,g:got[i]}})}
 function result(el,sol,got,lo,hi,r){
  const c=check(sol,got,lo,hi),ok=c.filter(x=>x.g&&x.g[1]===x.p).length,ex=got.length-c.filter(x=>x.g).length;
- r.done=1;r.score=ok+' von '+sol.length;save();const senden=()=>sync('rotationen',r).catch(e=>{const p=document.createElement('p');p.className='err';p.textContent='Resultat nicht gespeichert. '+e.message+' ';const b=document.createElement('button');b.textContent='Nochmals speichern';b.onclick=()=>{p.remove();senden()};p.append(b);el.append(p)});senden();
+ const senden=punkte(r,'uebung',ok,sol.length,el);
  el.innerHTML=`<div class="res">${ok} von ${sol.length} Rotationen richtig</div>${c.map(x=>`<div class="line"><span class="an">${fmt(x.t)}</span><span>Passeuse auf Position ${x.p}</span><strong>${!x.g?'Verpasst':x.g[1]===x.p?'Richtig':'Du hattest '+x.g[1]}</strong></div>`).join('')}${ex?`<p>${ex===1?'Ein Eintrag passt':ex+' Einträge passen'} zu keiner Rotation von Smash. Achtung: Auch das andere Team rotiert.</p>`:''}<p>Merke: Wir rotieren nur, wenn wir den Punkt machen und vorher die anderen aufgeschlagen haben.</p>`;
- el.scrollIntoView({block:'nearest'});
+ senden();el.scrollIntoView({block:'nearest'});
+}
+// Zählt die Punkte aller Sätze zusammen und gibt die Funktion zum Speichern zurück.
+function punkte(r,id,ok,von,el){
+ (r.det??={})[id]=[ok,von];const a=Object.values(r.det);r.done=1;r.score=a.reduce((s,x)=>s+x[0],0)+' von '+a.reduce((s,x)=>s+x[1],0);save();
+ const senden=()=>sync('rotationen',r).catch(e=>{const p=document.createElement('p'),b=document.createElement('button');p.className='err';p.textContent='Resultat nicht gespeichert. '+e.message+' ';b.textContent='Nochmals speichern';b.onclick=()=>{p.remove();senden()};p.append(b);el.append(p)});
+ return senden;
+}
+let ytApi;const ladeYT=()=>ytApi??=new Promise((ok,nein)=>{window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ytApi=null;nein(Error('YouTube lässt sich nicht laden. Prüf dein Internet und probier es nochmals.'))};document.head.append(s)});
+const CLIP=12,GEGEN={1:4,2:5,3:6,4:1,5:2,6:3},FELD=[4,3,2,5,6,1];
+// Ein Videosatz: gemischte Clips, pro Clip Rotation und Position der Diagonalen.
+function satz(el,v,r){
+ const C=parseSol(v.clips).map(([t,p])=>({t,p}));for(let i=C.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[C[i],C[j]]=[C[j],C[i]]}
+ const von=C.length*(v.dia?2:1);let n=0,ok=0,pl=null,uhr=0;
+ el.innerHTML=`<h2>${E(v.titel)}</h2><p>${E(v.info)}</p><div class="rotg"><div class="stack"><div class="yt"><div id="ytp"><button class="go" id="yl">Video laden</button><p>Das Video kommt von YouTube. Beim Laden erhält YouTube Daten von deinem Gerät.</p></div></div><div class="row"><button id="nm" disabled>Clip nochmals</button><span id="yn"></span></div><p class="err" id="ye" role="alert"></p></div><div class="stack" id="fr"><p>S6 heisst: Die Passeuse ist auf Position 6. Achte darauf, wo sie vor dem Service steht, und nicht, wohin sie danach läuft.</p></div></div>`;
+ const q=s=>el.querySelector(s),spiel=()=>{clearInterval(uhr);const c=C[n];pl.seekTo(c.t,true);pl.playVideo();uhr=setInterval(()=>{const t=pl.getCurrentTime();if(t>=c.t+CLIP&&t<c.t+CLIP+3){pl.pauseVideo();clearInterval(uhr)}},250)};
+ const wahl=(frage,pre,f)=>{q('#fr').innerHTML=`<strong>${frage}</strong><p class="note">Netz</p><div class="pick sechs">${FELD.map(p=>`<button data-k="${p}" aria-label="${pre?'Rotation S':'Position '}${p}">${pre}${p}</button>`).join('')}</div><div id="an" role="status"></div>`;q('#fr').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{q('#fr').querySelectorAll('[data-k]').forEach(x=>x.disabled=true);f(+b.dataset.k)})};
+ const weiter=(text,nxt,wort)=>{q('#an').innerHTML=`<p>${text}</p><div><button class="go" id="wt">${wort}</button></div>`;q('#wt').onclick=nxt;q('#wt').focus({preventScroll:true})};
+ const clip=()=>{q('#yn').textContent=`Clip ${n+1} von ${C.length}`;const c=C[n];spiel();
+  const fertig=()=>{n++;n<C.length?clip():ende()},w2=n+1<C.length?'Nächster Clip':'Zum Resultat';
+  wahl('In welcher Rotation steht das Team?','S',k=>{const g=k===c.p;ok+=g;const t=g?'Richtig, S'+c.p+'.':'Es ist S'+c.p+'.';
+   if(!v.dia)return weiter(t,fertig,w2);
+   weiter(t,()=>wahl('Auf welcher Position ist die Diagonale, Nummer '+E(v.dia)+'?','',k=>{const g=k===GEGEN[c.p];ok+=g;weiter((g?'Richtig, Position ':'Sie ist auf Position ')+GEGEN[c.p]+'. Die Diagonale steht der Passeuse immer gegenüber.',fertig,w2)}),'Zusatzfrage')})};
+ const ende=()=>{clearInterval(uhr);pl.pauseVideo();q('#nm').disabled=true;q('#yn').textContent='';const f=q('#fr');f.innerHTML=`<div class="res">${ok} von ${von} Punkten</div><p>${ok===von?'Alles richtig, stark!':'Schau dir die Clips ruhig nochmals an. Die Reihenfolge ist jedes Mal anders.'}</p><div><button id="nn2">Nochmals</button></div>`;q('#nn2').onclick=()=>{const a=stop;a();satz(el,v,r)};punkte(r,v.id,ok,von,f)()};
+ q('#nm').onclick=spiel;
+ q('#yl').onclick=async()=>{const b=q('#yl');b.disabled=true;b.textContent='Wird geladen ...';try{await ladeYT();if(!q('#ytp'))return;
+  pl=new YT.Player(q('#ytp'),{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:ytId(v.url),playerVars:{playsinline:1,rel:0,start:C[0].t},events:{onReady:()=>{if(!q('#nm'))return;q('#nm').disabled=false;clip()},onError:()=>{q('#ye').textContent='Dieses Video lässt sich hier nicht abspielen. Sag es bitte deinen Trainern.'}}})}catch(e){q('#ye').textContent=e.message;b.disabled=false;b.textContent='Video laden'}};
+ stop=()=>{clearInterval(uhr);try{pl?.destroy()}catch{}};
 }
 function rot(A,t){
- const r=rec(t.id),has=ytOk(YT.url)&&parseSol(YT.sol).length;r.yt??=[];
- A.innerHTML=`${fbx(r)}<div class="seg" ${has?'':'hidden'}><button data-v="a" aria-pressed="true">Übungssatz</button><button data-v="b" aria-pressed="false">YouTube-Satz</button></div>
+ const r=rec(t.id),has=SAETZE.length;
+ A.innerHTML=`${fbx(r)}<div class="seg" ${has?'':'hidden'}><button data-v="a" aria-pressed="true">Übungssatz</button>${SAETZE.map((v,i)=>`<button data-v="${i}" aria-pressed="false">${E(v.titel)}</button>`).join('')}</div>
  <section id="va" class="stack"><h2>Finde jede Rotation von Smash</h2><p>Smash spielt links in Pink. Die Passeuse trägt die Nummer 7 und startet auf Position 1. Tippe, sobald Smash rotiert, und wähle ihre neue Position.</p>
  <div class="rotg"><div class="court"><div class="score"><span id="s1"></span><b id="clk">0:00</b><span id="s2"></span></div>
  <svg viewBox="0 0 600 300" role="img" aria-label="Spielfeld von oben, Smash links, Gegner rechts"><rect width="600" height="300" fill="#39B3FC"/><rect x="20" y="20" width="560" height="260" fill="#1D4ED8" stroke="#fff" stroke-width="4"/><path d="M207 20V280M393 20V280" stroke="#fff" stroke-width="3"/><path d="M300 6V294" stroke="#fff" stroke-width="7"/>
  ${NUM.map((n,i)=>`<g class="pl" id="u${i}"><circle r="23" fill="#FF4692" stroke="#fff" stroke-width="${i?0:5}"/><text text-anchor="middle" y="8" font-family="Anton,Impact" font-size="22" fill="#fff">${n}</text></g>`).join('')}${OPP.map((n,i)=>`<g class="pl" id="o${i}"><circle r="23" fill="#fff"/><text text-anchor="middle" y="8" font-family="Anton,Impact" font-size="22" fill="#1922BD">${n}</text></g>`).join('')}<circle id="ball" r="10" fill="#FFE45C" stroke="#0B1060" stroke-width="2"/></svg>
  <div class="ctl"><button class="ghost" id="play">Satz starten</button><button class="go" id="hit" disabled>Smash rotiert</button><span id="msg" role="status"></span></div></div>
  <div class="stack"><div id="pk" hidden class="stack"><strong>Wo steht die 7 jetzt?</strong><div class="pick">${[5,4,6,3,1,2].map(p=>`<button data-p="${p}" aria-label="Position ${p}">${p}</button>`).join('')}</div><p class="note">Links ist hinten, rechts ist das Netz.</p></div><h3>Deine Einträge</h3><div id="lst" class="stack" style="gap:5px"></div></div></div><div id="ra" class="stack"></div></section>
- <section id="vb" class="stack" hidden><h2>Satz auf YouTube</h2>${has?`<p>Öffne das Video, notiere die Minute jeder Rotation von Smash und die Position der Passeuse danach. Fünf Sekunden Abweichung sind in Ordnung.</p><div><a class="btn go" href="${E(YT.url)}" target="_blank" rel="noopener">Video öffnen</a></div><form class="ent" id="yf"><input id="ym" placeholder="Minute, z. B. 3:12" aria-label="Minute" required><select id="yp" aria-label="Position der Passeuse">${[1,6,5,4,3,2].map(p=>`<option value="${p}">Position ${p}</option>`).join('')}</select><button>Eintragen</button></form><p class="err" id="ye" role="alert"></p><div id="yl" class="stack" style="gap:5px"></div><div><button class="go" id="yc">Mit Lösung vergleichen</button></div><div id="rb" class="stack"></div>`:''}</section>${back}`;
- A.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{A.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('va').hidden=b.dataset.v!=='a';$('vb').hidden=b.dataset.v==='a';if(run)toggle()});
+ <section id="vb" class="stack" hidden></section>${back}`;
+ A.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{A.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));const a=b.dataset.v==='a';if(run)toggle();stop();$('va').hidden=!a;$('vb').hidden=a;if(!a)satz($('vb'),SAETZE[+b.dataset.v],r);else{$('vb').innerHTML='';stop=halt}});
  const rows=(el,g,redo)=>{el.innerHTML=g.length?g.map((x,i)=>`<div class="line"><span class="an">${fmt(x[0])}</span><span>Position ${x[1]}</span><button class="ghost" data-x="${i}" aria-label="Eintrag ${fmt(x[0])} löschen">Löschen</button></div>`).join(''):'<p class="note">Noch keine.</p>';el.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{g.splice(+b.dataset.x,1);redo()})};
  let time=0,run=false,last=0,raf=0,mark=0,step=-1,ended=false;const got=[];
  const list=()=>rows($('lst'),got,list);list();
@@ -262,10 +293,7 @@ function rot(A,t){
  $('play').onclick=toggle;
  $('hit').onclick=()=>{mark=time;toggle();$('pk').hidden=false;$('pk').scrollIntoView({block:'nearest'})};
  A.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{got.push([mark,+b.dataset.p]);list();toggle()});
- draw();stop=()=>{run=false;cancelAnimationFrame(raf)};
- if(has){const yl=()=>{r.yt.sort((a,b)=>a[0]-b[0]);save();rows($('yl'),r.yt,yl)};yl();
-  $('yf').onsubmit=e=>{e.preventDefault();const s=sec($('ym').value);if(s==null)return $('ye').textContent='Schreib die Minute so: 3:12';$('ye').textContent='';r.yt.push([s,+$('yp').value]);$('ym').value='';yl()};
-  $('yc').onclick=()=>result($('rb'),parseSol(YT.sol),r.yt,5,5,r)}
+ const halt=()=>{run=false;cancelAnimationFrame(raf)};draw();stop=halt;
 }
 addEventListener('hashchange',render);render();
 }
