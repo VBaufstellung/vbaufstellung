@@ -34,7 +34,8 @@ input,textarea,select{width:100%;min-height:48px;border:2px solid #9DB6EA;backgr
 main .go{background:var(--pink);font:400 23px/1.25 Anton,Impact,sans-serif;padding:13px 46px 13px 20px;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%)}main button:disabled{opacity:.55;cursor:default}
 main .ghost{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
 main.wrap{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}main h2,main h3,main p{margin:0}main p{max-width:66ch}.an{font-family:Anton,Impact,sans-serif;line-height:1.2}
-.stack{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.box{background:var(--pale);padding:22px;display:grid;gap:16px}.err{color:#B4004E;font-weight:700}[hidden]{display:none!important}
+.stack{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.box{background:var(--pale);padding:22px;display:grid;gap:16px}.form{max-width:520px}.fb{background:#FFE9F2;padding:16px 20px}.zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}.mx{display:grid;gap:4px}.mr{display:grid;grid-template-columns:minmax(84px,1.5fr) repeat(6,minmax(0,1fr));gap:4px;text-align:center}.mr>*{background:var(--pale);padding:10px 2px;min-height:46px;display:grid;place-items:center;font-size:14px}.mr .an{font-size:17px;background:var(--db);color:#fff}main .mr button{background:var(--blue);justify-items:start;padding:8px 10px;font-size:15px;overflow-wrap:anywhere}.mr .d{background:var(--tk);color:#0B1060;font-weight:700}
+.err{color:#B4004E;font-weight:700}[hidden]{display:none!important}
 .bar{height:16px;background:#DCE7FB}.bar i{display:block;height:100%;background:var(--pink)}
 .task{display:grid;grid-template-columns:150px minmax(0,1fr) auto;align-items:stretch;background:var(--pale);text-decoration:none;color:inherit}
 .task .an{background:var(--pink);color:#fff;font-size:24px;padding:16px;display:flex;align-items:center}.task:nth-child(3n+2) .an{background:var(--blue)}.task:nth-child(3n) .an{background:var(--db)}
@@ -87,6 +88,7 @@ main .opt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px #9DB6EA;te
   </div>
 </footer>
 
+<script src="konfig.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -108,11 +110,29 @@ q:'Du bist vor dem Match nervös und hast wenig Hunger. Was machst du?',o:['Ich 
 c:[['Bei jeder anders','Manche haben ihre Periode schon, andere noch nicht. Beides ist in eurem Alter normal.'],['Training mit Periode','Du darfst ganz normal trainieren, wenn du dich gut fühlst. Wenn nicht, sag einfach, dass du es ruhiger angehst.'],['Darüber reden','Starke Schmerzen musst du nicht aushalten. Sprich mit einer Person, der du vertraust, oder mit einer Ärztin. Auch wenn die Periode länger ausbleibt.']],
 q:'Was stimmt?',o:['Mit der Periode darf man keinen Sport machen.','Starke Schmerzen gehören dazu, da muss man durch.','Jede erlebt es anders, und du darfst jederzeit eine Pause brauchen.'],a:2,priv:1}
 ];
-const KEY='smash-u18-aufgaben';let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch{}if(!S||typeof S!=='object')S={};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}},rec=id=>(S[id]??={});
-// Für Trainer: hier Link und Lösung eintragen, dann erscheint der YouTube-Satz. Lösung: pro Zeile Minute und neue Position der Passeuse.
-const YT={url:'',sol:`
-`};
+// Ohne Eintrag in konfig.js läuft die Seite ohne Login, und alles bleibt auf dem Gerät.
+const K=typeof U18_KONFIG==='object'?U18_KONFIG:{},ON=!!(K.url&&K.key),LK='smash-u18-login';
+const lies=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},schreib=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let ICH=ON?lies(LK):null,S={},YT={url:'',sol:''},geladen=false;
+const KEY=()=>'smash-u18-aufgaben'+(ICH?'-'+ICH.id:'');
+const holeS=()=>{const x=lies(KEY());S=x&&typeof x==='object'?x:{}};holeS();
+const save=()=>schreib(KEY(),S),rec=id=>(S[id]??={});
+const FEHLER={FALSCH:'Name oder Passwort stimmt nicht.',GESPERRT:'Zu viele Versuche. Warte fünf Minuten und probier es nochmals.',PW_KURZ:'Nimm mindestens 8 Zeichen, nicht deinen Namen und nicht das alte Passwort.',NAME:'Der Name braucht 2 bis 24 Zeichen.',NAME_BESETZT:'Diesen Namen gibt es schon. Nimm zum Beispiel den ersten Buchstaben vom Nachnamen dazu.',SELBST:'Dich selbst kannst du nicht löschen.',VERBOTEN:'Das darf nur ein Trainer.',VIDEO:'Bitte einen YouTube-Link eintragen.'};
+async function rpc(f,a={},mitToken=true){
+ let x,d;
+ try{
+  const h={'Content-Type':'application/json',apikey:K.key};if(K.key.startsWith('eyJ'))h.Authorization='Bearer '+K.key;
+  x=await fetch(K.url.replace(/\/$/,'')+'/rest/v1/rpc/u18_'+f,{method:'POST',headers:h,body:JSON.stringify(mitToken?{p_token:ICH?.token,...a}:a),signal:AbortSignal.timeout(15000)});
+  const t=await x.text();d=t?JSON.parse(t):null;
+ }catch{throw Error('Keine Verbindung. Prüf dein Internet und probier es nochmals.')}
+ const c=x.ok?d?.fehler:d?.message;
+ if(c==='SITZUNG'){ICH=null;schreib(LK,null);geladen=false;render();throw Error('Bitte melde dich neu an.')}
+ if(c||!x.ok)throw Error(FEHLER[c]||'Das hat nicht geklappt. Probier es nochmals.');
+ return d;
+}
+async function ab(){try{await rpc('abmelden')}catch{}ICH=null;schreib(LK,null);geladen=false;TEAM=null;wahl=null;holeS();go('start')}
+// Schickt eine fertige Aufgabe an die Datenbank. Private Gedanken verlassen das Gerät nicht.
+const sync=(id,r)=>!ICH||ICH.rolle==='trainer'?Promise.resolve():rpc('speichern',{p_aufgabe:id,p_punkte:r.score||null,p_geteilt:!!r.share,p_gedanken:r.share?r.text||'':null,p_vorhaben:r.share?r.tryit||'':null});
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const sec=v=>{const m=/^\s*(\d+)[:.](\d{1,2})\s*$/.exec(v);return m&&+m[2]<60?+m[1]*60+ +m[2]:null};
 const ytOk=u=>/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(u);
@@ -122,28 +142,82 @@ const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
 function head(t,s){$('ttl').textContent=t;$('sub').textContent=s}
 function render(){
  stop();stop=()=>{};scrollTo(0,0);const A=$('app'),t=TASKS.find(t=>'#'+t.id===location.hash);
- if(!t)return home(A);
+ if(ON&&!ICH)return anmelden(A);
+ if(ON&&(ICH.neu||location.hash==='#passwort'))return passwort(A);
+ if(ON&&!geladen)return laden(A);
+ if(!t)return ICH?.rolle==='trainer'?team(A):home(A);
  head(t.t,t.d);(t.rot?rot:topic)(A,t);
+}
+function anmelden(A){
+ head('U18-Aufgaben','Jeden Monat eine kleine Aufgabe, die dich im Volleyball weiterbringt.');
+ A.innerHTML=`<form class="box form" id="lf"><h2>Anmelden</h2><label>Name<input id="ln" autocomplete="username" autocapitalize="words" required></label><label>Passwort<input id="lp" type="password" autocomplete="current-password" required></label><p class="err" id="le" role="alert"></p><div><button class="go">Los gehts</button></div><p class="note">Passwort vergessen? Sag es uns im Training, du bekommst ein neues.</p></form>`;
+ $('lf').onsubmit=e=>{e.preventDefault();tu(e.target,$('le'),async()=>{const pw=$('lp').value,d=await rpc('anmelden',{p_name:$('ln').value,p_pw:pw},false);ICH=d;schreib(LK,d);geladen=false;holeS();START=d.neu?pw:'';go('start')})};
+}
+let START='';
+function passwort(A){
+ const muss=ICH.neu;head('Hoi '+ICH.name,muss?'Wähle zuerst dein eigenes Passwort. Nur du kennst es.':'Hier änderst du dein Passwort.');
+ A.innerHTML=`<form class="box form" id="pf"><h2>Dein Passwort</h2><input hidden autocomplete="username" value="${E(ICH.name)}">${muss&&START?'':'<label>Bisheriges Passwort<input id="pa" type="password" autocomplete="current-password" required></label>'}<label>Neues Passwort<input id="pn" type="password" autocomplete="new-password" minlength="8" required></label><label>Nochmals<input id="pw" type="password" autocomplete="new-password" required></label><p class="note">Mindestens 8 Zeichen. Nimm keines, das du schon woanders brauchst.</p><p class="err" id="pe" role="alert"></p><div class="row"><button class="go">Speichern</button>${muss?'<button type="button" class="ghost" id="px">Abmelden</button>':'<a class="btn ghost" href="#start">Zurück</a>'}</div></form>`;
+ if(muss)$('px').onclick=ab;
+ $('pf').onsubmit=e=>{e.preventDefault();tu(e.target,$('pe'),async()=>{if($('pn').value!==$('pw').value)throw Error('Die beiden neuen Passwörter sind nicht gleich.');await rpc('passwort',{p_alt:$('pa')?$('pa').value:START,p_neu:$('pn').value});START='';ICH.neu=false;schreib(LK,ICH);go('start')})};
+}
+// Sperrt den Knopf während der Anfrage und zeigt Fehler an.
+async function tu(form,err,f){const b=form.querySelectorAll('button');err.textContent='';b.forEach(x=>x.disabled=true);try{await f()}catch(e){err.textContent=e.message}finally{b.forEach(x=>x.disabled=false)}}
+async function laden(A){
+ A.innerHTML='<p role="status">Wird geladen ...</p>';const wer=ICH;
+ try{
+  if(ICH.rolle==='trainer'){TEAM=await rpc('team');YT={url:TEAM.video.url,sol:TEAM.video.loesung}}
+  else{const d=await rpc('stand');YT={url:d.video.url,sol:d.video.loesung};
+   TASKS.forEach(t=>{if(S[t.id]){delete S[t.id].done;delete S[t.id].fb}});
+   d.arbeiten.forEach(a=>{const r=rec(a.aufgabe);r.done=1;r.quiz=1;r.score=a.punkte;r.fb=a.feedback;r.share=a.geteilt?1:0;if(a.geteilt&&!r.text){r.text=a.gedanken;r.tryit=a.vorhaben}});save()}
+  if(wer!==ICH)return;geladen=true;render();
+ }catch(e){if(ICH&&wer===ICH){A.innerHTML=`<p class="err" role="alert">${E(e.message)}</p><div class="row"><button id="nn">Nochmals versuchen</button><button class="ghost" id="na">Abmelden</button></div>`;$('nn').onclick=()=>laden(A);$('na').onclick=ab}}
+}
+let TEAM=null,wahl=null,neuPw=null;
+function team(A){
+ head('Team U18','Wer ist dran, wer braucht einen Anstoss und wer verdient ein Lob?');
+ const P=TEAM.personen.filter(p=>p.rolle!=='trainer'),T=TEAM.personen.filter(p=>p.rolle==='trainer'),w=(p,t)=>TEAM.arbeiten.find(a=>a.person===p&&a.aufgabe===t),x=TEAM.personen.find(p=>p.id===wahl);
+ A.innerHTML=`${neuPw?`<section class="fb" id="np"><h3>Startpasswort für ${E(neuPw.n)}</h3><p class="an" style="font-size:30px;letter-spacing:.06em">${E(neuPw.p)}</p><p>Schreib es jetzt auf, es wird nur einmal angezeigt. Beim ersten Login wählt ${E(neuPw.n)} ein eigenes Passwort.</p></section>`:''}
+ <section class="stack"><h2>Stand der Aufgaben</h2>${P.length?`<div class="mx"><div class="mr"><span class="an">Name</span>${TASKS.map(t=>`<span class="an" title="${t.t}">${t.m.slice(0,3)}</span>`).join('')}</div>${P.map(p=>`<div class="mr"><button data-n="${p.id}">${E(p.name)}</button>${TASKS.map(t=>{const a=w(p.id,t.id);return a?`<span class="d">${a.punkte?E(a.punkte.replace(' von ','/')):'Ja'}</span>`:'<span aria-label="offen">–</span>'}).join('')}</div>`).join('')}</div><p class="note">Tippe auf einen Namen, um Antworten zu lesen und Feedback zu geben.</p>`:'<p>Noch keine Spielerinnen. Füge unten die erste hinzu.</p>'}</section>
+ ${x?`<section class="box" id="dt"><h2>${E(x.name)}</h2>${x.neu?'<p>Hat sich noch nicht mit eigenem Passwort angemeldet.</p>':''}${x.rolle==='trainer'?'':TASKS.filter(t=>w(x.id,t.id)).map(t=>{const a=w(x.id,t.id);return`<form class="stack" data-f="${t.id}"><h3>${t.t}${a.punkte?', '+E(a.punkte):''}</h3>${t.rot||t.priv?'':a.geteilt?`<p style="white-space:pre-wrap">${E(a.gedanken)}</p><p><strong>${t.p}:</strong> ${E(a.vorhaben)||'nichts eingetragen'}</p>`:'<p class="note">Sie hat ihre Gedanken für sich behalten.</p>'}<label>Dein Feedback<input maxlength="1000" value="${E(a.feedback)}"></label><div class="row"><button>Feedback speichern</button><span role="status"></span></div></form>`}).join('')||'<p>Noch keine Aufgabe abgeschlossen.</p>'}
+ <form class="row" id="vf"><button type="button" class="ghost" id="rs">Neues Startpasswort</button>${x.id===ICH.id?'':'<button type="button" class="ghost" id="wg">Löschen</button>'}<span class="err" id="ve" role="alert"></span></form></section>`:''}
+ <div class="zwei"><form class="box" id="nu"><h2>Person hinzufügen</h2><label>Name<input id="un" required minlength="2" maxlength="24" autocomplete="off"></label><label>Rolle<select id="ur"><option value="">Spielerin</option><option value="1">Trainer</option></select></label><p class="note">Vorname reicht. Bitte erst eintragen, wenn die Eltern einverstanden sind.</p><p class="err" id="ue" role="alert"></p><div><button class="go">Hinzufügen</button></div></form>
+ <form class="box" id="yt"><h2>YouTube-Satz</h2><label>Link zum Video<input id="yu" value="${E(YT.url)}" placeholder="https://www.youtube.com/watch?v=..."></label><label>Lösung: pro Zeile Minute und neue Position der Passeuse<textarea id="ys" placeholder="1:45 6&#10;3:12 5">${E(YT.sol)}</textarea></label><p class="err" id="yo" role="alert"></p><div><button class="go">Speichern</button></div></form></div>
+ <section class="stack"><h2>Trainer</h2><div class="row">${T.map(p=>`<button class="ghost" data-n="${p.id}">${E(p.name)}</button>`).join('')}</div></section>
+ <section class="stack"><h2>Aufgaben ansehen</h2><div class="row">${TASKS.map(t=>`<a class="btn ghost" href="#${t.id}">${t.t}</a>`).join('')}</div></section>
+ <div class="row"><button class="ghost" id="neu">Aktualisieren</button><a class="btn ghost" href="#passwort">Mein Passwort ändern</a><button class="ghost" id="ab">Abmelden</button></div>`;
+ const neu=async()=>{TEAM=await rpc('team');if(ICH&&!TASKS.some(t=>'#'+t.id===location.hash))team(A)},zeig=()=>$('np')?.scrollIntoView({block:'center'});
+ A.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{wahl=b.dataset.n;neuPw=null;team(A);$('dt').scrollIntoView({block:'start'})});
+ A.querySelectorAll('[data-f]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const o=f.querySelector('[role=status]'),v=f.querySelector('input').value;tu(f,o,async()=>{await rpc('feedback',{p_person:wahl,p_aufgabe:f.dataset.f,p_text:v});w(wahl,f.dataset.f).feedback=v;o.textContent='Gespeichert.'})});
+ if(x){$('rs').onclick=()=>tu($('vf'),$('ve'),async()=>{const p=await rpc('person_reset',{p_person:x.id});if(x.id===ICH.id){ICH=null;schreib(LK,null);geladen=false;A.innerHTML=`<section class="fb"><h3>Dein neues Startpasswort</h3><p class="an" style="font-size:30px">${E(p)}</p><p>Schreib es auf und lade dann die Seite neu.</p></section>`;return}neuPw={n:x.name,p};await neu();zeig()});
+  if($('wg')){let sicher=false;$('wg').onclick=()=>{if(!sicher){sicher=true;$('wg').textContent='Wirklich löschen?';$('ve').textContent='Alle Antworten von '+x.name+' gehen verloren.';return}tu($('vf'),$('ve'),async()=>{await rpc('person_weg',{p_person:x.id});wahl=neuPw=null;await neu()})}}}
+ $('nu').onsubmit=e=>{e.preventDefault();tu(e.target,$('ue'),async()=>{const n=$('un').value.trim(),p=await rpc('person_neu',{p_name:n,p_trainer:!!$('ur').value});neuPw={n,p};wahl=null;await neu();zeig()})};
+ $('yt').onsubmit=e=>{e.preventDefault();tu(e.target,$('yo'),async()=>{const u=$('yu').value.trim(),s=$('ys').value,k=parseSol(s).length,l=s.split('\n').filter(x=>x.trim()).length;if(u&&(!ytOk(u)||!k||k<l))throw Error('Bitte einen YouTube-Link und jede Zeile im Format «3:12 5» eintragen.');await rpc('video',{p_url:u,p_loesung:s});YT={url:u,sol:s};$('yo').textContent=u?`Gespeichert, mit ${k} ${k===1?'Rotation':'Rotationen'}.`:'Gespeichert, ohne Video.'})};
+ $('neu').onclick=e=>neu().catch(f=>e.target.textContent=f.message);$('ab').onclick=ab;
 }
 function home(A){
  const d=S,n=TASKS.filter(t=>d[t.id]?.done).length,nx=TASKS.find(t=>!d[t.id]?.done);
- head('U18-Aufgaben','Jeden Monat eine kleine Aufgabe, die dich im Volleyball weiterbringt.');
- A.innerHTML=`<section class="stack"><h2>${n} von ${TASKS.length} erledigt</h2><div class="bar"><i style="width:${n/TASKS.length*100}%"></i></div><p>Deine Antworten bleiben nur auf diesem Gerät. Niemand sonst kann sie lesen, auch wir Trainer nicht.</p>${nx?`<div><a class="btn go" href="#${nx.id}">Weiter mit: ${nx.t}</a></div>`:''}</section>
- <section class="stack"><h2>Dein Jahr</h2><div class="stack" style="gap:6px">${TASKS.map(t=>`<a class="task" href="#${t.id}"><span class="an">${t.m}</span><div><strong>${t.t}</strong>${t.d}</div><em>${d[t.id]?.done?'Erledigt'+(d[t.id].score?', '+E(d[t.id].score):''):t.min+' Minuten'}</em></a>`).join('')}</div></section>`;
+ head(ICH?'Hoi '+ICH.name:'U18-Aufgaben','Jeden Monat eine kleine Aufgabe, die dich im Volleyball weiterbringt.');
+ A.innerHTML=`<section class="stack"><h2>${n} von ${TASKS.length} erledigt</h2><div class="bar"><i style="width:${n/TASKS.length*100}%"></i></div><p>${ICH?'Deine Trainer sehen, welche Aufgaben du erledigt hast. Deine Gedanken sehen sie nur, wenn du sie teilst.':'Deine Antworten bleiben nur auf diesem Gerät. Niemand sonst kann sie lesen, auch wir Trainer nicht.'}</p>${nx?`<div><a class="btn go" href="#${nx.id}">Weiter mit: ${nx.t}</a></div>`:''}</section>
+ <section class="stack"><h2>Dein Jahr</h2><div class="stack" style="gap:6px">${TASKS.map(t=>`<a class="task" href="#${t.id}"><span class="an">${t.m}</span><div><strong>${t.t}</strong>${t.d}</div><em>${d[t.id]?.done?'Erledigt'+(d[t.id].score?', '+E(d[t.id].score):''):t.min+' Minuten'}</em></a>`).join('')}</div></section>${ICH?'<div class="row"><a class="btn ghost" href="#passwort">Passwort ändern</a><button class="ghost" id="ab">Abmelden</button></div>':''}`;
+ if(ICH)$('ab').onclick=ab;
 }
 const back='<div><a class="btn ghost" href="#start">Zurück zur Übersicht</a></div>';
+const fbx=r=>r.fb?`<div class="fb"><strong>Feedback vom Trainer</strong><br>${E(r.fb)}</div>`:'';
 function topic(A,t){
  const r=rec(t.id);
- A.innerHTML=`<section class="stack"><h2>Kurz lesen</h2><div class="cards">${t.c.map(c=>`<div class="card"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('')}</div>${t.src?`<p class="note">${t.src}</p>`:''}</section>
+ A.innerHTML=`${fbx(r)}<section class="stack"><h2>Kurz lesen</h2><div class="cards">${t.c.map(c=>`<div class="card"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('')}</div>${t.src?`<p class="note">${t.src}</p>`:''}</section>
  <section class="stack"><h2>${t.q}</h2>${t.o.map((o,i)=>`<button class="opt" data-o="${i}">${o}</button>`).join('')}<p id="qa" role="status"></p></section>
- ${t.priv?'':`<section class="box"><h2>Deine Gedanken</h2><label>${t.f}<textarea id="tx">${E(r.text)}</textarea></label><label>${t.p}<input id="ty" value="${E(r.tryit)}"></label>
+ ${t.priv?'':`<section class="box"><h2>Deine Gedanken</h2><label>${t.f}<textarea id="tx" maxlength="3000">${E(r.text)}</textarea></label><label>${t.p}<input id="ty" maxlength="500" value="${E(r.tryit)}"></label>
+ ${ICH?`<div class="stack" style="gap:8px"><strong>Wer darf das lesen?</strong><div class="seg"><button data-s="0">Nur ich</button><button data-s="1">Auch meine Trainer</button></div><p class="note">Bei «Nur ich» bleibt der Text auf diesem Gerät und wird nirgends gespeichert.</p></div>`:''}
  <p class="note">Wenn dich etwas belastet, sprich direkt mit uns oder einer Person, der du vertraust.</p></section>`}
  <div class="row"><button class="go" id="fin">${r.done?'Änderungen speichern':'Aufgabe abschliessen'}</button><p class="err" id="fe" role="alert"></p></div>${back}`;
  const q=i=>{A.querySelectorAll('.opt').forEach((b,j)=>b.className='opt'+(j===i?(i===t.a?' ok':' no'):''));$('qa').textContent=i===t.a?'Genau.':'Nicht ganz. Lies nochmals oben und versuch es erneut.'};
  if(r.quiz)q(t.a);
  A.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.o;if(i===t.a){r.quiz=1;save()}q(i)});
+ const sh=()=>A.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===(r.share||0)));sh();
+ A.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{r.share=+b.dataset.s;save();sh()});
  if(!t.priv){$('tx').oninput=e=>{r.text=e.target.value;save()};$('ty').oninput=e=>{r.tryit=e.target.value;save()}}
- $('fin').onclick=()=>{if(!r.quiz)return $('fe').textContent='Beantworte zuerst die Frage oben.';if(!t.priv&&!r.text?.trim())return $('fe').textContent='Schreib noch kurz deine Gedanken auf.';r.done=1;save();go('start')};
+ $('fin').onclick=async()=>{if(!r.quiz)return $('fe').textContent='Beantworte zuerst die Frage oben.';if(!t.priv&&!r.text?.trim())return $('fe').textContent='Schreib noch kurz deine Gedanken auf.';const b=$('fin');b.disabled=true;$('fe').textContent='';try{await sync(t.id,r);r.done=1;save();go('start')}catch(e){$('fe').textContent=e.message;b.disabled=false}};
 }
 // Übungssatz: 1 = Punkt Smash, 0 = Punkt Gegner. Smash schlägt zuerst auf.
 const R=[0,1,1,0,1,0,0,1,1,0,1,0],L=6,END=R.length*L,NEXT={1:6,6:5,5:4,4:3,3:2,2:1};
@@ -154,13 +228,13 @@ const NUM=[7,11,4,9,2,14],OPP=[3,8,12,5,10,1];
 function check(sol,got,lo,hi){const used=new Set;return sol.map(([t,p])=>{const i=got.findIndex((g,i)=>!used.has(i)&&g[0]>=t-lo&&g[0]<=t+hi);if(i<0)return{t,p};used.add(i);return{t,p,g:got[i]}})}
 function result(el,sol,got,lo,hi,r){
  const c=check(sol,got,lo,hi),ok=c.filter(x=>x.g&&x.g[1]===x.p).length,ex=got.length-c.filter(x=>x.g).length;
- r.done=1;r.score=ok+' von '+sol.length;save();
+ r.done=1;r.score=ok+' von '+sol.length;save();const senden=()=>sync('rotationen',r).catch(e=>{const p=document.createElement('p');p.className='err';p.textContent='Resultat nicht gespeichert. '+e.message+' ';const b=document.createElement('button');b.textContent='Nochmals speichern';b.onclick=()=>{p.remove();senden()};p.append(b);el.append(p)});senden();
  el.innerHTML=`<div class="res">${ok} von ${sol.length} Rotationen richtig</div>${c.map(x=>`<div class="line"><span class="an">${fmt(x.t)}</span><span>Passeuse auf Position ${x.p}</span><strong>${!x.g?'Verpasst':x.g[1]===x.p?'Richtig':'Du hattest '+x.g[1]}</strong></div>`).join('')}${ex?`<p>${ex===1?'Ein Eintrag passt':ex+' Einträge passen'} zu keiner Rotation von Smash. Achtung: Auch das andere Team rotiert.</p>`:''}<p>Merke: Wir rotieren nur, wenn wir den Punkt machen und vorher die anderen aufgeschlagen haben.</p>`;
  el.scrollIntoView({block:'nearest'});
 }
 function rot(A,t){
  const r=rec(t.id),has=ytOk(YT.url)&&parseSol(YT.sol).length;r.yt??=[];
- A.innerHTML=`<div class="seg" ${has?'':'hidden'}><button data-v="a" aria-pressed="true">Übungssatz</button><button data-v="b" aria-pressed="false">YouTube-Satz</button></div>
+ A.innerHTML=`${fbx(r)}<div class="seg" ${has?'':'hidden'}><button data-v="a" aria-pressed="true">Übungssatz</button><button data-v="b" aria-pressed="false">YouTube-Satz</button></div>
  <section id="va" class="stack"><h2>Finde jede Rotation von Smash</h2><p>Smash spielt links in Pink. Die Passeuse trägt die Nummer 7 und startet auf Position 1. Tippe, sobald Smash rotiert, und wähle ihre neue Position.</p>
  <div class="rotg"><div class="court"><div class="score"><span id="s1"></span><b id="clk">0:00</b><span id="s2"></span></div>
  <svg viewBox="0 0 600 300" role="img" aria-label="Spielfeld von oben, Smash links, Gegner rechts"><rect width="600" height="300" fill="#39B3FC"/><rect x="20" y="20" width="560" height="260" fill="#1D4ED8" stroke="#fff" stroke-width="4"/><path d="M207 20V280M393 20V280" stroke="#fff" stroke-width="3"/><path d="M300 6V294" stroke="#fff" stroke-width="7"/>
